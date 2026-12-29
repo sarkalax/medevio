@@ -36,12 +36,24 @@ export function ErrorPanel({ error }: { error: MedevioError }) {
     const hint = HINTS[error.kind]
     return (
         <main className="mx-auto mt-14 w-full max-w-xl px-4">
-            <div role="alert" className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6">
-                <h1 className="text-[17px] font-semibold tracking-tight">{hint.title}</h1>
-                <p className="text-[13px] leading-5 text-ink-secondary">{hint.text}</p>
-                <p className="rounded-lg bg-hover px-3 py-2 text-xs text-ink-muted">{error.message}</p>
-                <Link href="/" className="text-[13px] font-medium text-primary-pressed underline">
-                    Zpět na začátek
+            <div
+                role="alert"
+                className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6"
+            >
+                <h1 className="text-[17px] font-semibold tracking-tight">
+                    {hint.title}
+                </h1>
+                <p className="text-[13px] leading-5 text-ink-secondary">
+                    {hint.text}
+                </p>
+                <p className="rounded-lg bg-hover px-3 py-2 text-xs text-ink-muted">
+                    {error.message}
+                </p>
+                <Link
+                    href="/"
+                    className="text-[13px] font-medium text-primary-pressed underline"
+                >
+                    Zpět na úvodní stránku
                 </Link>
             </div>
         </main>
