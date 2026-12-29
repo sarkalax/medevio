@@ -1,0 +1,29 @@
+{
+    "manifestVersion": 1,
+    "defaultLocale": "cs",
+    "slug": "skin-lesion-tracker",
+    "name": "Sledování kožních útvarů",
+    "shortDescription": "Fotodokumentace kožních útvarů pacienta v čase",
+    "description": "Sleduje kožní útvary pacienta v čase. Lékař k požadavku přidá fotku, velikost a kritéria ABCDE. Aplikace fotky seskupí podle útvaru, ukáže porovnání před a po a zapíše shrnutí do zdravotního záznamu požadavku.\n\nDokumentační nástroj: fotky neanalyzuje, nehodnotí a nestanovuje diagnózu.",
+    "iconUrl": "https://static.medevio.dev/extensions/skin-lesion-tracker/b9d73e88-f57b-4f2c-a918-56ec278b5a40.png",
+    "publisher": {
+        "name": "Sarka Laxova",
+        "websiteUrl": "https://github.com/sarkalax/medevio"
+    },
+    "processors": [
+        { "name": "Vercel", "purpose": "Hosting aplikace", "countries": ["EU"] }
+    ],
+    "owners": ["CLINIC"],
+    "countries": ["CZ"],
+    "config": {
+        "launchers": [
+            {
+                "key": "open-request",
+                "scope": "PATIENT_REQUEST_DETAIL",
+                "type": "REDIRECT",
+                "url": "https://medevio.vercel.app/patientRequest/{{patientRequestId}}",
+                "buttonIconUrl": "https://static.medevio.dev/extensions/skin-lesion-tracker/84b9c34a-a2ea-46a7-abd4-260d2c43f83c.png"
+            }
+        ]
+    }
+}
