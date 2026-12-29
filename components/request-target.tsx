@@ -15,7 +15,8 @@ export function RequestTargetNote({ target }: { target: RequestTarget }) {
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" />
                 <span>
                     <strong className="font-semibold">Starší požadavek.</strong>{" "}
-                    Fotky a zápis se uloží k požadavku {target.label} z {date},
+                    Fotky a zápis se uloží k požadavku {target.label} z{" "}
+                    <span className="whitespace-nowrap">{date}</span>,
                     který je {formatSpan(target.ageDays)} starý. Pokud
                     dokumentujete dnešní návštěvu, otevřete rozšíření z jejího
                     požadavku.
@@ -28,7 +29,8 @@ export function RequestTargetNote({ target }: { target: RequestTarget }) {
             <FileText className="mt-0.5 size-3.5 shrink-0" />
             <span>
                 Ukládá se k požadavku{" "}
-                <span className="font-medium text-ink-secondary">{target.label}</span> · {date}
+                <span className="font-medium text-ink-secondary">{target.label}</span>{" "}
+                <span className="whitespace-nowrap">· {date}</span>
             </span>
         </p>
     )
