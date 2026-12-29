@@ -22,6 +22,7 @@ type Props = {
     onCloseForm: () => void
     onRequestConsent: () => void
     onSubmit: (input: NewPhotoInput) => Promise<void>
+    onPhotoPicked: (picked: boolean) => void
 }
 
 export function SidePanel({
@@ -35,6 +36,7 @@ export function SidePanel({
     onCloseForm,
     onRequestConsent,
     onSubmit,
+    onPhotoPicked,
 }: Props) {
     return (
         <aside
@@ -62,6 +64,7 @@ export function SidePanel({
                         consent={consent}
                         onRequestConsent={onRequestConsent}
                         onSubmit={onSubmit}
+                        onPhotoPicked={onPhotoPicked}
                         // Nadpis podle výběru ve formuláři: lékař může útvar přepnout i v otevřeném formuláři
                         header={(isNew) => (
                             <div className="flex flex-col gap-3">

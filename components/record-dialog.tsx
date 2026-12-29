@@ -25,6 +25,8 @@ type Props = {
     demo: boolean
     /** Kolik fotek se uložilo při této návštěvě */
     addedCount: number
+    /** Ve formuláři je vybraná fotka, která ještě není uložená */
+    hasUnsavedPhoto: boolean
     /** Zápis se právě ukládá do Medevio */
     saving: boolean
     /** Chyba posledního pokusu o uložení */
@@ -42,6 +44,7 @@ export function RecordDialog({
     target,
     demo,
     addedCount,
+    hasUnsavedPhoto,
     saving,
     error,
     onClose,
@@ -143,7 +146,13 @@ export function RecordDialog({
                     </p>
                 ) : null}
 
-                {addedCount === 0 ? (
+                {hasUnsavedPhoto ? (
+                    <p role="alert" className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
+                        <strong className="font-semibold">Fotka není uložená.</strong> Ve
+                        formuláři je vybraná fotka, která se do Medevio zatím neuložila.
+                        Zavřete zápis a nejdřív klikněte na „Uložit fotku“.
+                    </p>
+                ) : addedCount === 0 ? (
                     <p className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
                         Při této návštěvě zatím nebyla uložena žádná fotka.
                         Zápis shrne jen dřívější fotky.

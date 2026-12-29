@@ -123,6 +123,7 @@ export function Workspace({
                     onCloseForm={photoForm.close}
                     onRequestConsent={consent.request}
                     onSubmit={submitPhoto}
+                    onPhotoPicked={photoForm.setHasUnsavedPhoto}
                 />
 
                 <RecordDialog
@@ -133,6 +134,7 @@ export function Workspace({
                     target={context?.request ?? null}
                     demo={demo}
                     addedCount={record.addedCount}
+                    hasUnsavedPhoto={photoForm.hasUnsavedPhoto}
                     saving={record.saving}
                     error={record.error}
                     onClose={record.close}

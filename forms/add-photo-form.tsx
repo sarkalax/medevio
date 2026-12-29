@@ -32,6 +32,8 @@ type Props = {
     onRequestConsent: () => void
     /** Po úspěchu panel formulář zavře, takže se pole nemusí mazat */
     onSubmit: (input: NewPhotoInput) => Promise<void>
+    /** Hlásí, jestli je vybraná fotka (okno zápisu pak upozorní, že není uložená) */
+    onPhotoPicked?: (picked: boolean) => void
     /** Hlavička nad formulářem. Dostane, jestli je vybraný nový útvar (podle ní se mění nadpis). */
     header?: (isNew: boolean) => ReactNode
 }
@@ -45,6 +47,7 @@ export function AddPhotoForm({
     consent,
     onRequestConsent,
     onSubmit,
+    onPhotoPicked,
     header,
 }: Props) {
     const id = useId()
@@ -72,6 +75,7 @@ export function AddPhotoForm({
     function pick(next: File | null) {
         setPicked(next ? { file: next, url: URL.createObjectURL(next) } : null)
         if (!next && fileRef.current) fileRef.current.value = ""
+        onPhotoPicked?.(next !== null)
     }
 
     const selected = lesions.find((lesion) => lesion.key === fields.lesionKey)
