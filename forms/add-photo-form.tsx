@@ -3,13 +3,24 @@
 import { AbcdeFieldset } from "@/forms/abcde-fieldset"
 import { ConsentNotice } from "@/forms/consent-notice"
 import { LesionFields } from "@/forms/lesion-fields"
-import { initialFields, parseSize, photoFormReducer } from "@/forms/photo-form-state"
+import {
+    initialFields,
+    parseSize,
+    photoFormReducer,
+} from "@/forms/photo-form-state"
 import { PhotoPicker } from "@/forms/photo-picker"
 import { SizeField } from "@/forms/size-field"
 import { type Consent, type Lesion } from "@/types/lesions"
 import { Button, TextArea } from "@/ui"
 import { sizeWarning } from "@/utils/change"
-import { useEffect, useId, useReducer, useRef, useState, type ReactNode } from "react"
+import {
+    useEffect,
+    useId,
+    useReducer,
+    useRef,
+    useState,
+    type ReactNode,
+} from "react"
 
 export type NewPhotoInput = {
     file: File
@@ -52,7 +63,9 @@ export function AddPhotoForm({
 }: Props) {
     const id = useId()
     const fileRef = useRef<HTMLInputElement>(null)
-    const [picked, setPicked] = useState<{ file: File; url: string } | null>(null)
+    const [picked, setPicked] = useState<{ file: File; url: string } | null>(
+        null,
+    )
     const [fields, dispatch] = useReducer(
         photoFormReducer,
         initialFields(startNew ? "new" : (preselectKey ?? "new")),
@@ -68,9 +81,12 @@ export function AddPhotoForm({
     }
 
     // Náhled vybrané fotky uvolnit z paměti při výměně fotky i při zavření formuláře
-    useEffect(() => () => {
-        if (picked) URL.revokeObjectURL(picked.url)
-    }, [picked])
+    useEffect(
+        () => () => {
+            if (picked) URL.revokeObjectURL(picked.url)
+        },
+        [picked],
+    )
 
     function pick(next: File | null) {
         setPicked(next ? { file: next, url: URL.createObjectURL(next) } : null)
@@ -84,12 +100,10 @@ export function AddPhotoForm({
     const warning = sizeWarning(selected, sizeMm)
     const hasImage = picked !== null
     const nameOk = !isNew || fields.label.trim().length > 0
-    const siteOk = !isNew || fields.site !== ""
     const canSubmit =
         consent !== null &&
         hasImage &&
         nameOk &&
-        siteOk &&
         sizeValid &&
         (!warning || fields.confirmedSize) &&
         !pending
@@ -110,7 +124,11 @@ export function AddPhotoForm({
                 note: fields.note,
             })
         } catch (cause) {
-            setError(cause instanceof Error ? cause.message : "Snímek se nepodařilo uložit.")
+            setError(
+                cause instanceof Error
+                    ? cause.message
+                    : "Snímek se nepodařilo uložit.",
+            )
             setPending(false)
         }
     }
@@ -118,7 +136,10 @@ export function AddPhotoForm({
     return (
         <form onSubmit={submit} className="flex flex-col gap-3.5">
             {header?.(isNew)}
-            <ConsentNotice consent={consent} onRequestConsent={onRequestConsent} />
+            <ConsentNotice
+                consent={consent}
+                onRequestConsent={onRequestConsent}
+            />
 
             <PhotoPicker
                 inputId={id}
@@ -156,12 +177,17 @@ export function AddPhotoForm({
                 placeholder="např. okraj, barva, subjektivní potíže"
                 className="min-h-16"
                 value={fields.note}
-                onChange={(event) => dispatch({ type: "note", value: event.target.value })}
+                onChange={(event) =>
+                    dispatch({ type: "note", value: event.target.value })
+                }
                 maxLength={200}
             />
 
             {error ? (
-                <p role="alert" className="rounded-lg bg-red-soft px-3 py-2 text-[13px] text-red">
+                <p
+                    role="alert"
+                    className="rounded-lg bg-red-soft px-3 py-2 text-[13px] text-red"
+                >
                     {error}
                 </p>
             ) : null}
@@ -173,20 +199,8 @@ export function AddPhotoForm({
                 </Button>
                 {consent === null ? (
                     <p className={HINT}>Nejdřív potvrďte souhlas.</p>
-                ) : !hasImage ? (
-                    <p className={HINT}>
-                        Chybí fotka.{" "}
-                        <label
-                            htmlFor={id}
-                            className="cursor-pointer font-medium text-primary-pressed underline"
-                        >
-                            Vybrat fotku
-                        </label>
-                    </p>
                 ) : !nameOk ? (
                     <p className={HINT}>Doplňte název kožního útvaru.</p>
-                ) : !siteOk ? (
-                    <p className={HINT}>Vyberte místo na těle.</p>
                 ) : null}
             </div>
         </form>
