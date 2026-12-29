@@ -5,7 +5,7 @@ import { ShieldAlert, ShieldCheck } from "lucide-react"
 
 /**
  * Stav souhlasu nad formulářem: bez souhlasu výzva k potvrzení, převzatý
- * souhlas s datem a možností potvrdit znovu. Potvrzený dnes = nic.
+ * souhlas jen s datem (platí dál). Potvrzený dnes = nic.
  */
 export function ConsentNotice({
     consent,
@@ -32,16 +32,13 @@ export function ConsentNotice({
     }
     if (!consent.earlier) return null
     return (
-        <p className="flex flex-wrap items-center gap-x-1.5 rounded-xl bg-hover px-3 py-2 text-xs text-ink-secondary">
-            <ShieldCheck className="size-4 text-primary-pressed" />
-            Souhlas potvrzen {formatDate(consent.confirmedAt)} (podle dřívějšího zápisu).
-            <button
-                type="button"
-                onClick={onRequestConsent}
-                className="cursor-pointer font-medium text-primary-pressed underline"
-            >
-                Potvrdit znovu
-            </button>
+        <p className="flex items-start gap-2 rounded-xl bg-hover px-3 py-2 text-xs leading-5 text-ink-secondary">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary-pressed" />
+            <span>
+                Souhlas potvrzen{" "}
+                <span className="whitespace-nowrap">{formatDate(consent.confirmedAt)}</span> (podle
+                dřívějšího zápisu).
+            </span>
         </p>
     )
 }
