@@ -6,23 +6,34 @@ import { useActionState } from "react"
 
 const initialState: LoginState = { error: null }
 
+/**
+ * Kam se po přihlášení vrátit, se přečte z adresy až při odeslání. Stránka tak
+ * nemusí čekat na parametry z URL a formulář se po načtení nevymění (kód by zmizel).
+ * Server cíl stejně ověří (safeTarget).
+ */
+async function loginWithTarget(previous: LoginState, formData: FormData) {
+    const next = new URLSearchParams(window.location.search).get("next")
+    if (next) formData.set("next", next)
+    return login(previous, formData)
+}
+
 /** Zadání přístupového kódu. Kód ověří server, prohlížeč dostane jen cookie. */
-export function LoginForm({ next }: { next: string | null }) {
-    const [state, action, pending] = useActionState(login, initialState)
+export function LoginForm() {
+    const [state, action, pending] = useActionState(
+        loginWithTarget,
+        initialState,
+    )
 
     return (
         <form action={action} className="flex flex-col gap-3">
-            {next ? <input type="hidden" name="next" value={next} /> : null}
             <TextField
                 label="Přístupový kód"
                 name="code"
                 type="password"
-                // Sdílený kód, ne osobní heslo: prohlížeč ho nemá nabízet ani ukládat
                 autoComplete="off"
                 autoFocus
                 required
                 aria-invalid={state.error ? true : undefined}
-                hint={state.error ? undefined : "Kód vám předá správce aplikace."}
             />
             {state.error ? (
                 <p role="alert" className="text-xs font-medium text-red">
