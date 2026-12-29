@@ -18,7 +18,10 @@ export default function RequestPage({
             fallback={
                 <>
                     <AppBar />
-                    <p className="p-6 text-[13px] text-ink-secondary">
+                    <p
+                        role="status"
+                        className="grid flex-1 place-items-center p-6 text-[13px] text-ink-secondary"
+                    >
                         Načítám požadavek…
                     </p>
                 </>
