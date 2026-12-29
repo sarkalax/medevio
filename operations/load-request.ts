@@ -61,17 +61,19 @@ export type RequestData = {
 
 /** Všechny fotky pacienta z otevřeného požadavku i z jeho dřívějších požadavků. */
 export async function loadRequestData(requestId: string): Promise<RequestData> {
-    const current = await getRequest(requestId)
+    // Otevřený požadavek a seznam ostatních na sobě nezávisí: načteme je současně
+    const [current, others] = await Promise.all([
+        getRequest(requestId),
+        get(`/patientRequests/${requestId}/patient-requests`, z.array(requestRowSchema), {
+            limit: "100",
+            hasMedicalRecord: "true",
+        }),
+    ])
     const first = toPhotos(current)
     const photos = [...first.photos]
     let skipped = first.invalid
     const consents = [findConsentInRecord(current.clinicMedicalRecord)]
 
-    const others = await get(
-        `/patientRequests/${requestId}/patient-requests`,
-        z.array(requestRowSchema),
-        { limit: "100", hasMedicalRecord: "true" },
-    )
     const ids = others.map((item) => item.id).filter((id) => id !== requestId)
     const queue = ids.slice(0, MAX_REQUESTS)
 
