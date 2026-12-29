@@ -8,7 +8,7 @@ import { RecordDialog } from "@/components/record-dialog"
 import { SidePanel } from "@/components/side-panel"
 import { Toast } from "@/components/toast"
 import { WorkspaceMain } from "@/components/workspace-main"
-import { OVERVIEW, UNASSIGNED } from "@/constants/views"
+import { OVERVIEW } from "@/constants/views"
 import type { NewPhotoInput } from "@/forms/add-photo-form"
 import { useConsent } from "@/hooks/use-consent"
 import { usePhotoForm } from "@/hooks/use-photo-form"
@@ -49,7 +49,7 @@ export function Workspace({
     // Do Medevio se zapisuje jen u skutečného požadavku, ne v ukázce
     const requestId = demo ? null : (context?.requestId ?? null)
     const [toast, setToast] = useToast()
-    const { lesions, unassigned, addPhoto } = usePhotos(initialPhotos, requestId)
+    const { lesions, addPhoto } = usePhotos(initialPhotos, requestId)
     const selection = useSelection(lesions)
     const photoForm = usePhotoForm()
     const consent = useConsent(initialConsent)
@@ -88,12 +88,9 @@ export function Workspace({
                 <LesionSidebar
                     patient={patient}
                     lesions={lesions}
-                    unassignedCount={unassigned.length}
                     selected={selection.selected}
-                    showingUnassigned={selection.view === "unassigned"}
                     showingOverview={selection.view === "overview"}
                     onSelect={selection.select}
-                    onSelectUnassigned={() => selection.select(UNASSIGNED)}
                     onSelectOverview={() => selection.select(OVERVIEW)}
                 />
 
@@ -101,14 +98,12 @@ export function Workspace({
                     view={selection.view}
                     lesion={selection.lesion}
                     lesions={lesions}
-                    unassigned={unassigned}
                     notice={context?.notice ?? null}
                     mode={selection.mode}
                     onModeChange={selection.setMode}
                     choiceFor={selection.choiceFor}
                     onChoose={selection.choose}
                     onSelect={selection.select}
-                    onSelectUnassigned={() => selection.select(UNASSIGNED)}
                     onAddNew={readOnly ? undefined : () => openForm(true)}
                 />
 

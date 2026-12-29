@@ -1,13 +1,9 @@
 import { LesionCard, NewLesionCard } from "@/components/lesion-card"
 import type { Lesion } from "@/types/lesions"
-import { formatPhotoCount } from "@/utils/format"
-import { ChevronRight, ImageOff } from "lucide-react"
 
 type Props = {
     lesions: Lesion[]
-    unassignedCount: number
     onSelect: (key: string) => void
-    onSelectUnassigned: () => void
     /** Bez této funkce (jen ke čtení) karta „Nový kožní útvar“ není vidět */
     onAddNew?: () => void
 }
@@ -15,9 +11,7 @@ type Props = {
 /** Výchozí obrazovka: všechny sledované kožní útvary pacienta. Lékař si vybere sám. */
 export function LesionOverview({
     lesions,
-    unassignedCount,
     onSelect,
-    onSelectUnassigned,
     onAddNew,
 }: Props) {
     return (
@@ -32,25 +26,6 @@ export function LesionOverview({
                         : "Pacient zatím nemá žádný sledovaný kožní útvar."}
                 </p>
             </header>
-
-            {unassignedCount > 0 ? (
-                <button
-                    type="button"
-                    onClick={onSelectUnassigned}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-hover px-3.5 py-2.5 text-left text-[13px] text-ink-secondary hover:text-ink"
-                >
-                    <ImageOff className="size-4 shrink-0" />
-                    <span className="flex-1">
-                        Ostatní fotky pacienta mimo sledování:{" "}
-                        <strong className="font-semibold">
-                            {formatPhotoCount(unassignedCount)}
-                        </strong>
-                    </span>
-                    <span className="flex items-center font-medium">
-                        Zobrazit <ChevronRight className="size-4" />
-                    </span>
-                </button>
-            ) : null}
 
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {onAddNew ? (

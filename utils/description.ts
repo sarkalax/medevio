@@ -6,7 +6,7 @@ import { formatMm } from "@/utils/format"
  *
  *   [Kožní útvar] Névus | Záda vlevo | 8 mm | ABCDE: A, B, D | poznámka
  *
- * Fotky bez prefixu (např. od pacienta) nejsou součástí sledování: jen „ostatní fotky“.
+ * Přílohy bez prefixu (např. od pacienta) nejsou součástí sledování a aplikace je nezobrazuje.
  */
 
 export const LESION_PREFIX = "[Kožní útvar]"

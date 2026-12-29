@@ -1,15 +1,13 @@
 import type { CompareMode } from "@/components/compare"
 import { LesionDetail } from "@/components/lesion-detail"
 import { LesionOverview } from "@/components/lesion-overview"
-import { UnassignedView } from "@/components/unassigned-view"
 import type { View } from "@/hooks/use-selection"
-import type { Lesion, Photo, PhotoChoice } from "@/types/lesions"
+import type { Lesion, PhotoChoice } from "@/types/lesions"
 
 type Props = {
     view: View
     lesion: Lesion | null
     lesions: Lesion[]
-    unassigned: Photo[]
     /** Upozornění k načtení dat (např. část fotek se nenačetla) */
     notice: string | null
     mode: CompareMode
@@ -17,24 +15,21 @@ type Props = {
     choiceFor: (key: string) => PhotoChoice
     onChoose: (key: string, next: PhotoChoice) => void
     onSelect: (key: string) => void
-    onSelectUnassigned: () => void
     /** Bez této funkce (jen ke čtení) se karta „Nový kožní útvar“ nezobrazí */
     onAddNew?: () => void
 }
 
-/** Prostřední sloupec: přehled, fotky bez kožního útvaru, nebo detail útvaru. */
+/** Prostřední sloupec: přehled kožních útvarů, nebo detail jednoho útvaru. */
 export function WorkspaceMain({
     view,
     lesion,
     lesions,
-    unassigned,
     notice,
     mode,
     onModeChange,
     choiceFor,
     onChoose,
     onSelect,
-    onSelectUnassigned,
     onAddNew,
 }: Props) {
     return (
@@ -58,16 +53,8 @@ export function WorkspaceMain({
                         choice={choiceFor(lesion.key)}
                         onChoice={(next) => onChoose(lesion.key, next)}
                     />
-                ) : view === "unassigned" ? (
-                    <UnassignedView photos={unassigned} />
                 ) : (
-                    <LesionOverview
-                        lesions={lesions}
-                        unassignedCount={unassigned.length}
-                        onSelect={onSelect}
-                        onSelectUnassigned={onSelectUnassigned}
-                        onAddNew={onAddNew}
-                    />
+                    <LesionOverview lesions={lesions} onSelect={onSelect} onAddNew={onAddNew} />
                 )}
             </div>
         </main>

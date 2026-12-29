@@ -187,20 +187,6 @@ export function demoPhotos(): Photo[] {
             }),
             doctor,
         ),
-        make(
-            "patient-0",
-            "2026-12-22T18:42:00+01:00",
-            svg({
-                skin: TONE_A,
-                lesion: MOLE,
-                sizeMm: 5,
-                dx: 12,
-                dy: 10,
-                seed: 31,
-            }),
-            null,
-            "Demo Pacient",
-        ),
     )
 
     return photos

@@ -3,29 +3,23 @@ import { cn } from "@/lib/cn"
 import type { Lesion } from "@/types/lesions"
 import { SectionLabel } from "@/ui"
 import { formatDate } from "@/utils/format"
-import { ImageOff, LayoutGrid, UserRound } from "lucide-react"
+import { LayoutGrid, UserRound } from "lucide-react"
 
 type Props = {
     patient: { name: string; dob: string | null }
     lesions: Lesion[]
-    unassignedCount: number
     selected: string
-    showingUnassigned: boolean
     showingOverview: boolean
     onSelect: (key: string) => void
-    onSelectUnassigned: () => void
     onSelectOverview: () => void
 }
 
 export function LesionSidebar({
     patient,
     lesions,
-    unassignedCount,
     selected,
-    showingUnassigned,
     showingOverview,
     onSelect,
-    onSelectUnassigned,
     onSelectOverview,
 }: Props) {
     return (
@@ -84,31 +78,6 @@ export function LesionSidebar({
                     ) : null}
                 </ul>
             </div>
-
-            {unassignedCount > 0 ? (
-                <div className="flex flex-col gap-1">
-                    <SectionLabel>Mimo sledování</SectionLabel>
-                    <button
-                        type="button"
-                        onClick={onSelectUnassigned}
-                        aria-current={showingUnassigned ? "true" : undefined}
-                        className={cn(
-                            "mt-1.5 flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-hover",
-                            showingUnassigned &&
-                                "bg-primary-soft hover:bg-primary-soft",
-                        )}
-                    >
-                        <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-canvas text-ink-muted">
-                            <ImageOff className="size-5" />
-                        </span>
-                        <span className="min-w-0 leading-tight">
-                            <span className="block text-[13px] font-medium">
-                                Ostatní fotky · {unassignedCount}
-                            </span>
-                        </span>
-                    </button>
-                </div>
-            ) : null}
         </aside>
     )
 }

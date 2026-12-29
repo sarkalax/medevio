@@ -8,6 +8,7 @@ import {
 import type { Photo } from "@/types/lesions"
 import type { RequestTarget } from "@/types/request"
 import { findConsentInRecord, latestDate } from "@/utils/consent"
+import { parseDescription } from "@/utils/description"
 import { z } from "zod"
 
 /** Kolik dalších požadavků pacienta procházíme kvůli fotkám */
@@ -20,7 +21,11 @@ function fullName(
     return `${person?.name ?? ""} ${person?.surname ?? ""}`.trim()
 }
 
-/** Obrázkové přílohy požadavku. Vadnou přílohu přeskočí, ostatní zachová. */
+/**
+ * Fotky kožních útvarů z příloh požadavku. Vadnou přílohu přeskočí.
+ * Přílohy bez značky [Kožní útvar] (od pacienta, dokumenty, jiné fotky) do prohlížeče
+ * vůbec nepošle: aplikace z dat pacienta ukazuje jen to, co sleduje.
+ */
 function toPhotos(request: RequestDetail): { photos: Photo[]; invalid: number } {
     const photos: Photo[] = []
     let invalid = 0
@@ -32,6 +37,7 @@ function toPhotos(request: RequestDetail): { photos: Photo[]; invalid: number } 
         }
         const record = parsed.data
         if (!record.contentType.startsWith("image/")) continue
+        if (!parseDescription(record.description ?? null)) continue
         photos.push({
             id: record.id,
             url: record.url,

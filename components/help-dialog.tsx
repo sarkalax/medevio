@@ -28,7 +28,6 @@ const STEPS = [
 ]
 
 const NOTES = [
-    "Fotky od pacienta jsou v „Ostatních fotkách“, mimo sledování.",
     "Uloženou fotku nejde v Medevio upravit ani smazat. Před uložením ji zkontrolujte.",
     "Dokumentační nástroj: fotky neanalyzuje, nehodnotí a nestanovuje diagnózu.",
 ]
@@ -40,7 +39,11 @@ export function HelpButton() {
 
     return (
         <>
-            <IconButton label="Jak aplikaci používat" size="md" onClick={() => ref.current?.showModal()}>
+            <IconButton
+                label="Jak aplikaci používat"
+                size="md"
+                onClick={() => ref.current?.showModal()}
+            >
                 <CircleHelp />
             </IconButton>
             <dialog
@@ -53,7 +56,10 @@ export function HelpButton() {
             >
                 <div className="flex flex-col gap-4 p-5">
                     <div className="flex items-start justify-between gap-4">
-                        <h2 id="help-dialog-title" className="text-[17px] font-semibold tracking-tight">
+                        <h2
+                            id="help-dialog-title"
+                            className="text-[17px] font-semibold tracking-tight"
+                        >
                             Jak aplikaci používat
                         </h2>
                         <IconButton label="Zavřít" onClick={close}>
@@ -64,13 +70,18 @@ export function HelpButton() {
                     <ol className="flex list-decimal flex-col gap-2 pl-5 text-[13px] leading-5 text-ink-secondary">
                         {STEPS.map((step) => (
                             <li key={step.title}>
-                                <strong className="font-semibold text-ink">{step.title}</strong> {step.text}
+                                <strong className="font-semibold text-ink">
+                                    {step.title}
+                                </strong>{" "}
+                                {step.text}
                             </li>
                         ))}
                     </ol>
 
                     <section className="flex flex-col gap-1.5 rounded-xl bg-hover px-4 py-3">
-                        <h3 className="text-[13px] font-semibold">Dobré vědět</h3>
+                        <h3 className="text-[13px] font-semibold">
+                            Dobré vědět
+                        </h3>
                         <ul className="flex list-disc flex-col gap-1 pl-4 text-[13px] leading-5 text-ink-secondary">
                             {NOTES.map((note) => (
                                 <li key={note}>{note}</li>

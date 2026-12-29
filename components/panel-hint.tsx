@@ -3,7 +3,7 @@ import { Button } from "@/ui"
 import { Camera, Plus } from "lucide-react"
 
 type Props = {
-    /** Otevřený kožní útvar, nebo žádný (přehled, fotky bez útvaru) */
+    /** Otevřený kožní útvar, nebo žádný (přehled) */
     lesion: Lesion | null
     /** Otevře formulář: pro otevřený útvar, nebo (startNew) pro nový */
     onOpenForm: (startNew: boolean) => void

@@ -10,7 +10,7 @@ import { useMemo, useState } from "react"
  */
 export function usePhotos(initialPhotos: Photo[], requestId: string | null) {
     const [photos, setPhotos] = useState<Photo[]>(initialPhotos)
-    const { lesions, unassigned } = useMemo(() => groupPhotos(photos), [photos])
+    const lesions = useMemo(() => groupPhotos(photos), [photos])
 
     /** Uloží fotku. Při chybě vyhodí Error s hláškou pro lékaře (formulář ji ukáže). */
     async function addPhoto(input: NewPhotoInput) {
@@ -20,5 +20,5 @@ export function usePhotos(initialPhotos: Photo[], requestId: string | null) {
         return { label, key }
     }
 
-    return { lesions, unassigned, addPhoto }
+    return { lesions, addPhoto }
 }
