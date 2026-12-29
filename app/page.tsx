@@ -1,11 +1,26 @@
 import { AppBar } from "@/components/app-bar"
+import { LogoutButton } from "@/components/logout-button"
 import { OpenRequestForm } from "@/forms/open-request-form"
+import { hasAccess } from "@/lib/access"
 import Link from "next/link"
+import { redirect } from "next/navigation"
+import { Suspense } from "react"
 
+/** Otevření požadavku podle ID. Jen pro přihlášené: nejdřív kód, pak ID. */
 export default function Home() {
     return (
+        <Suspense fallback={<AppBar />}>
+            <Content />
+        </Suspense>
+    )
+}
+
+async function Content() {
+    if (!(await hasAccess())) redirect("/login")
+
+    return (
         <>
-        <AppBar />
+        <AppBar actions={<LogoutButton />} />
         <main className="mx-auto mt-14 flex w-full max-w-xl flex-col gap-6 px-4 pb-16">
             <header className="flex flex-col gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight">Sledování kožních útvarů</h1>
@@ -22,7 +37,7 @@ export default function Home() {
                 <OpenRequestForm />
             </section>
 
-            <p className="text-[13px] text-ink-secondary">
+            <p className="text-center text-[13px] text-ink-secondary">
                 Chcete se jen podívat, jak aplikace vypadá?{" "}
                 <Link href="/demo" className="font-medium text-primary-pressed underline">
                     Vyzkoušet na ukázkových datech
