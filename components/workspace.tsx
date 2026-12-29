@@ -66,7 +66,7 @@ export function Workspace({
         selection.openFresh(key)
         photoForm.close()
         record.noteAdded()
-        setToast(`Fotka přidána ke kožnímu útvaru „${label}“.`)
+        setToast(`Snímek přidán ke kožnímu útvaru „${label}“.`)
     }
 
     return (

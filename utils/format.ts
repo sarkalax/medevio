@@ -36,9 +36,9 @@ export function formatDelta(change: LesionChange): string {
     return `${sign}${formatMm(Math.abs(change.deltaMm))} mm (${sign}${Math.abs(change.deltaPct)} %)`
 }
 
-/** Např. „1 fotka“, „3 fotky“, „5 fotek“. */
+/** Např. „1 snímek“, „3 snímky“, „5 snímků“. */
 export function formatPhotoCount(count: number): string {
-    const word = count === 1 ? "fotka" : count >= 2 && count < 5 ? "fotky" : "fotek"
+    const word = count === 1 ? "snímek" : count >= 2 && count < 5 ? "snímky" : "snímků"
     return `${count} ${word}`
 }
 

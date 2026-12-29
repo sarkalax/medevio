@@ -7,19 +7,19 @@ import { useRef } from "react"
 const STEPS = [
     {
         title: "Otevření.",
-        text: "Rozšíření otevřete z požadavku pacienta v Medevio. Fotky i zápis se uloží k tomuto požadavku. U formuláře vždy vidíte, ke kterému.",
+        text: "Rozšíření otevřete z požadavku pacienta v Medevio. Snímky i zápis se uloží k tomuto požadavku. U formuláře vždy vidíte, ke kterému.",
     },
     {
         title: "Souhlas.",
-        text: "Před první fotkou potvrďte souhlas s fotodokumentací. Když už je v dřívějším zápisu, aplikace ho převezme.",
+        text: "Před prvním snímkem potvrďte souhlas s fotodokumentací. Pokud je uveden v dřívějším zápisu, aplikace ho převezme.",
     },
     {
-        title: "Fotka.",
-        text: "U sledovaného útvaru zvolte „Přidat fotku“, jinak „Nový kožní útvar“. Zadejte největší rozměr v mm a zaškrtněte kritéria ABCDE.",
+        title: "Snímek.",
+        text: "U sledovaného útvaru zvolte „Přidat snímek“, jinak „Nový kožní útvar“. Zaznamenejte největší rozměr v mm a kritéria ABCDE.",
     },
     {
         title: "Porovnání.",
-        text: "U útvaru vidíte fotky v čase, porovnání před a po a vývoj velikosti a ABCDE.",
+        text: "U útvaru vidíte snímky v čase, porovnání před a po a vývoj velikosti a ABCDE.",
     },
     {
         title: "Zápis.",
@@ -28,8 +28,8 @@ const STEPS = [
 ]
 
 const NOTES = [
-    "Uloženou fotku nejde v Medevio upravit ani smazat. Před uložením ji zkontrolujte.",
-    "Dokumentační nástroj: fotky neanalyzuje, nehodnotí a nestanovuje diagnózu.",
+    "Uložený snímek nelze v Medevio upravit ani smazat. Před uložením ho zkontrolujte.",
+    "Dokumentační nástroj: snímky neanalyzuje, nehodnotí a nestanovuje diagnózu.",
 ]
 
 /** Otazník v horní liště a okno s návodem k použití. */

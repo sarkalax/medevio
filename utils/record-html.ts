@@ -40,7 +40,7 @@ export function recordBlockHtml({
 }): string {
     return [
         `<h3>${RECORD_TITLE} – verze ${version}</h3>`,
-        `<p><em>${RECORD_APP} · uloženo ${escapeHtml(savedAt)} · fotky v přílohách požadavků pacienta</em></p>`,
+        `<p><em>${RECORD_APP} · uloženo ${escapeHtml(savedAt)} · snímky v přílohách požadavků pacienta</em></p>`,
         `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`,
         `<p><strong>Souhlas s fotodokumentací:</strong> ${escapeHtml(consent)}</p>`,
         "<hr>",

@@ -83,7 +83,7 @@ export function RecordDialog({
                             Zápis do záznamu návštěvy
                         </h2>
                         <p className="mt-0.5 text-[13px] text-ink-secondary">
-                            Text se přidá na konec stávajícího záznamu. Nic se nepřepíše.
+                            Zápis bude připojen na konec záznamu, původní text zůstane beze změny.
                         </p>
                     </div>
                     <IconButton label="Zavřít" onClick={onClose}>
@@ -123,7 +123,7 @@ export function RecordDialog({
                         <p className="font-semibold">{RECORD_TITLE} – nová verze</p>
                         <p className="text-ink-secondary italic">
                             {RECORD_APP} · uloženo{" "}
-                            {todayIso ? formatDate(todayIso) : ""} · fotky v
+                            {todayIso ? formatDate(todayIso) : ""} · snímky v
                             přílohách požadavků pacienta
                         </p>
                         <ul className="list-disc pl-5">
@@ -142,20 +142,20 @@ export function RecordDialog({
 
                 {demo ? (
                     <p className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
-                        Ukázkový režim: nic se neodešle, zápis se jen zobrazí.
+                        Ukázkový režim: zápis se pouze zobrazí, do Medevio se neodešle.
                     </p>
                 ) : null}
 
                 {hasUnsavedPhoto ? (
                     <p role="alert" className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
-                        <strong className="font-semibold">Fotka není uložená.</strong> Ve
-                        formuláři je vybraná fotka, která se do Medevio zatím neuložila.
-                        Zavřete zápis a nejdřív klikněte na „Uložit fotku“.
+                        <strong className="font-semibold">Snímek není uložen.</strong> Ve
+                        formuláři je vybraný snímek, který dosud nebyl uložen do Medevio.
+                        Zavřete zápis a nejprve klikněte na „Uložit snímek“.
                     </p>
                 ) : addedCount === 0 ? (
                     <p className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
-                        Při této návštěvě zatím nebyla uložena žádná fotka.
-                        Zápis shrne jen dřívější fotky.
+                        K této návštěvě nebyl uložen žádný snímek. Zápis vychází
+                        z předchozí dokumentace.
                     </p>
                 ) : null}
 

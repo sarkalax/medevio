@@ -70,7 +70,7 @@ async function Loader({
                 request: data.request,
                 notice:
                     data.skipped > 0 || data.truncated
-                        ? `Některé fotky se nepodařilo načíst${data.truncated ? " (pacient má víc požadavků, než kolik procházíme)" : ""}.`
+                        ? `Některé snímky se nepodařilo načíst${data.truncated ? " (pacient má více požadavků, než aplikace prochází)" : ""}.`
                         : null,
             }}
         />

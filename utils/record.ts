@@ -22,7 +22,7 @@ export function buildRecordItems(lesions: Lesion[]): string[] {
         const change = lesionChange(lesion)
         const parts = [
             lesion.site ? `${lesion.label} (${lesion.site})` : lesion.label,
-            `fotek: ${lesion.photos.length}`,
+            `snímků: ${lesion.photos.length}`,
         ]
         if (last.sizeMm != null) {
             parts.push(

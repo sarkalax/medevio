@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 
 const block = (version: number) =>
     recordBlockHtml({
-        items: ["Névus (záda vlevo); fotek: 2"],
+        items: ["Névus (záda vlevo); snímků: 2"],
         consent: "potvrzen v aplikaci 12. 3. 2026",
         version,
         savedAt: "12. 3. 2026 10:15",
@@ -38,7 +38,7 @@ describe("recordBlockHtml", () => {
     it("obsahuje nadpis s verzí, odrážky, souhlas a oddělovač", () => {
         const html = block(2)
         expect(html).toContain("<h3>Sledování kožních útvarů – verze 2</h3>")
-        expect(html).toContain("<li>Névus (záda vlevo); fotek: 2</li>")
+        expect(html).toContain("<li>Névus (záda vlevo); snímků: 2</li>")
         expect(html).toContain("<strong>Souhlas s fotodokumentací:</strong> potvrzen v aplikaci 12. 3. 2026")
         expect(html.endsWith("<hr>")).toBe(true)
     })

@@ -1,5 +1,5 @@
-import { formatMm, round1 } from "@/utils/format"
 import type { Lesion, LesionChange } from "@/types/lesions"
+import { formatMm, round1 } from "@/utils/format"
 
 /** Změna mezi první a poslední změřenou fotkou. Null, pokud nejsou aspoň dvě měření. */
 export function lesionChange(lesion: Lesion): LesionChange | null {
@@ -35,7 +35,7 @@ export function sizeWarning(
     if (!last || !last.sizeMm) return null
     const ratio = sizeMm / last.sizeMm
     if (ratio > 3 || ratio < 1 / 3) {
-        return `Minule ${formatMm(last.sizeMm)} mm, teď ${formatMm(sizeMm)} mm. Je to správně?`
+        return `Předchozí měření ${formatMm(last.sizeMm)} mm, nyní ${formatMm(sizeMm)} mm. Ověřte hodnotu.`
     }
     return null
 }

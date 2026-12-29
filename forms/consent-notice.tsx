@@ -20,8 +20,8 @@ export function ConsentNotice({
                 <p className="flex items-start gap-2">
                     <ShieldAlert className="mt-0.5 size-4" />
                     <span>
-                        Souhlas s fotodokumentací zatím není potvrzen. Bez něj nelze
-                        fotku přidat.
+                        Souhlas s fotodokumentací nebyl potvrzen. Bez něj nelze
+                        snímek uložit.
                     </span>
                 </p>
                 <Button size="sm" onClick={onRequestConsent} className="self-start">

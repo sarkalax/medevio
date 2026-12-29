@@ -66,7 +66,7 @@ export function NewLesionCard({ onClick }: { onClick: () => void }) {
             </span>
             <span className="text-[15px] font-semibold">Nový kožní útvar</span>
             <span className="text-xs text-ink-muted">
-                Vyfoťte nebo nahrajte první fotku
+                Pořiďte nebo nahrajte první snímek
             </span>
         </button>
     )

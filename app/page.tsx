@@ -25,9 +25,9 @@ async function Content() {
             <header className="flex flex-col gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight">Sledování kožních útvarů</h1>
                 <p className="text-[15px] leading-6 text-ink-secondary">
-                    Sleduje kožní útvary pacienta v čase. Sbírá fotky z jeho požadavků v Medevio,
+                    Sleduje kožní útvary pacienta v čase. Sbírá snímky z jeho požadavků v Medevio,
                     seskupuje je podle kožního útvaru, porovnává před a po a ukazuje, jak se mění
-                    velikost a kritéria ABCDE, která zadal lékař. Fotky nehodnotí a diagnózu
+                    velikost a kritéria ABCDE, která zadal lékař. Snímky nehodnotí a diagnózu
                     nestanovuje.
                 </p>
             </header>

@@ -22,8 +22,8 @@ export function LesionOverview({
                 </h1>
                 <p className="text-[13px] text-ink-secondary">
                     {lesions.length > 0
-                        ? "Vyberte kožní útvar a porovnejte jeho fotky v čase."
-                        : "Pacient zatím nemá žádný sledovaný kožní útvar."}
+                        ? "Vyberte kožní útvar a porovnejte jeho snímky v čase."
+                        : "U pacienta není evidován žádný sledovaný kožní útvar."}
                 </p>
             </header>
 

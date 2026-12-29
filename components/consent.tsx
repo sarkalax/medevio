@@ -58,9 +58,9 @@ function ConsentForm({
                         Souhlas s fotodokumentací
                     </h2>
                     <p className="mt-1 text-[13px] leading-5 text-ink-secondary">
-                        Před focením pacienta poučte o tom, proč se fotografie
-                        pořizují a že se uloží do zdravotní dokumentace.
-                        Potvrzení se uvede v zápisu do záznamu návštěvy.
+                        Před pořízením fotodokumentace poučte pacienta o jejím
+                        účelu a uložení do zdravotnické dokumentace. Potvrzení
+                        bude uvedeno v zápisu do záznamu návštěvy.
                     </p>
                 </div>
                 <IconButton label="Zavřít" onClick={onClose}>

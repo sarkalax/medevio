@@ -19,7 +19,7 @@ export async function compressImage(
     return new Promise((resolve, reject) =>
         canvas.toBlob(
             (blob) =>
-                blob ? resolve(blob) : reject(new Error("Fotku se nepodařilo zmenšit.")),
+                blob ? resolve(blob) : reject(new Error("Snímek se nepodařilo zmenšit.")),
             "image/jpeg",
             quality,
         ),

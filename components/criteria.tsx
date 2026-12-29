@@ -33,14 +33,14 @@ export function CriteriaTable({ photos }: { photos: LesionPhoto[] }) {
     if (!photos.some((photo) => photo.criteria.length > 0)) {
         return (
             <p className="rounded-lg bg-hover px-3 py-4 text-[13px] text-ink-muted">
-                U tohoto kožního útvaru zatím není zaškrtnuté žádné kritérium.
+                Žádné kritérium ABCDE nebylo zaznamenáno.
             </p>
         )
     }
     return (
         <div className="overflow-x-auto rounded-xl border border-line bg-surface">
             <table className="w-full min-w-max border-collapse text-[13px]">
-                <caption className="sr-only">ABCDE podle data fotky</caption>
+                <caption className="sr-only">ABCDE podle data snímku</caption>
                 <thead>
                     <tr className="border-b border-line text-xs text-ink-muted">
                         <th scope="col" className="px-3 py-2 text-left font-medium">

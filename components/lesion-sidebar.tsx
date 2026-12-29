@@ -72,8 +72,7 @@ export function LesionSidebar({
                     ))}
                     {lesions.length === 0 ? (
                         <li className="rounded-lg bg-hover px-3 py-4 text-[13px] text-ink-muted">
-                            Zatím žádný kožní útvar. Přidejte první fotku
-                            vpravo.
+                            Žádné sledované kožní útvary.
                         </li>
                     ) : null}
                 </ul>

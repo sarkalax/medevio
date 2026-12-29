@@ -40,7 +40,7 @@ export function SidePanel({
 }: Props) {
     return (
         <aside
-            aria-label="Přidání fotky"
+            aria-label="Přidání snímku"
             className="relative flex flex-col gap-6 border-t border-line bg-surface p-4 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
             {readOnly ? (
@@ -70,7 +70,7 @@ export function SidePanel({
                             <div className="flex flex-col gap-3">
                                 <div className="flex items-center justify-between gap-2">
                                     <h2 className="text-[17px] font-semibold tracking-tight">
-                                        {isNew ? "Nový kožní útvar" : "Nová fotka"}
+                                        {isNew ? "Nový kožní útvar" : "Nový snímek"}
                                     </h2>
                                     <IconButton label="Zavřít formulář" onClick={onCloseForm}>
                                         <X />

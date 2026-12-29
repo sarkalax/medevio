@@ -13,7 +13,7 @@ export function SizeChart({
     if (points.length < 2) {
         return (
             <p className="rounded-lg bg-hover px-3 py-6 text-center text-[13px] text-ink-muted">
-                Graf se zobrazí od dvou změřených hodnot.
+                Graf vyžaduje alespoň dvě měření.
             </p>
         )
     }

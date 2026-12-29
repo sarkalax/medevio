@@ -36,7 +36,7 @@ export function SizeField({
                 hint={
                     !sizeValid
                         ? "Zadejte číslo větší než 0, např. 7,5."
-                        : "Změřeno lékařem. Aplikace velikost z fotky nepočítá."
+                        : "Rozměr změřený při vyšetření. Aplikace velikost ze snímku neurčuje."
                 }
             />
             {warning && sizeMm != null ? (
@@ -51,7 +51,7 @@ export function SizeField({
                             }
                             className="accent-primary"
                         />
-                        Ano, {formatMm(sizeMm)} mm je správně
+                        Potvrzuji {formatMm(sizeMm)} mm
                     </label>
                 </div>
             ) : null}

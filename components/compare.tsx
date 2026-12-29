@@ -137,13 +137,13 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
                             value={split}
                             onChange={(event) => setSplit(Number(event.target.value))}
                             className="h-1.5 w-full cursor-pointer accent-primary"
-                            aria-label="Poměr fotek Před a Po"
+                            aria-label="Poměr snímků Před a Po"
                         />
                     </label>
                 </div>
             )}
             <p className="text-xs text-ink-muted">
-                Klikněte do fotky pro přiblížení daného místa. Zoom se mění u obou fotek najednou.
+                Kliknutím do snímku přiblížíte vybrané místo, přiblížení platí pro oba snímky.
             </p>
         </div>
     )

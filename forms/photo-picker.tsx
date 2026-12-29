@@ -25,20 +25,20 @@ export function PhotoPicker({
     return (
         <div className="flex flex-col gap-1.5">
             <label htmlFor={inputId} className="text-[13px] font-medium text-ink">
-                Fotka
+                Snímek
                 <RequiredMark />
             </label>
             {image ? (
                 <div className="relative overflow-hidden rounded-xl border border-line">
                     <img
                         src={image}
-                        alt="Náhled nové fotky"
+                        alt="Náhled nového snímku"
                         className="aspect-4/3 w-full object-cover"
                     />
                     <button
                         type="button"
-                        aria-label="Odebrat fotku"
-                        title="Odebrat fotku"
+                        aria-label="Odebrat snímek"
+                        title="Odebrat snímek"
                         onClick={onRemove}
                         className="absolute top-2 right-2 grid size-7 cursor-pointer place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
                     >
@@ -52,7 +52,7 @@ export function PhotoPicker({
                 >
                     <Camera className="size-6" />
                     <span className="text-[13px] font-medium">
-                        Vyfotit nebo vybrat soubor
+                        Pořídit snímek nebo vybrat soubor
                     </span>
                     <span className="text-xs text-ink-muted">
                         JPEG, PNG, WebP

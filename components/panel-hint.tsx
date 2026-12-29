@@ -19,16 +19,16 @@ export function PanelHint({ lesion, onOpenForm }: Props) {
             {lesion ? (
                 <>
                     <p className="text-[15px] font-semibold">
-                        Nová fotka k útvaru „{lesion.label}“
+                        Nový snímek útvaru „{lesion.label}“
                     </p>
                     <p className="text-[13px] leading-5 text-ink-secondary">
-                        Vyfoťte kožní útvar, zadejte největší rozměr a
-                        zaškrtněte kritéria ABCDE.
+                        Pořiďte snímek a zaznamenejte největší rozměr
+                        a kritéria ABCDE.
                     </p>
                     <Button size="md" onClick={() => onOpenForm(false)}>
-                        <Camera /> Přidat fotku
+                        <Camera /> Přidat snímek
                     </Button>
-                    {/* Dvě různé volby: fotka k tomuto útvaru, nebo úplně jiný útvar */}
+                    {/* Dvě různé volby: snímek k tomuto útvaru, nebo úplně jiný útvar */}
                     <div className="flex w-full items-center gap-3 text-xs text-ink-muted">
                         <span className="h-px flex-1 bg-line" />
                         nebo
@@ -40,9 +40,9 @@ export function PanelHint({ lesion, onOpenForm }: Props) {
                 </>
             ) : (
                 <>
-                    <p className="text-[15px] font-semibold">Přidání fotky</p>
+                    <p className="text-[15px] font-semibold">Přidání snímku</p>
                     <p className="text-[13px] leading-5 text-ink-secondary">
-                        Vyberte sledovaný kožní útvar, nebo začněte nový.
+                        Vyberte sledovaný kožní útvar, nebo založte nový.
                     </p>
                     <Button size="md" onClick={() => onOpenForm(true)}>
                         <Plus /> Nový kožní útvar

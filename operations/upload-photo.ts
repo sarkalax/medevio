@@ -38,7 +38,7 @@ export async function uploadPhoto(formData: FormData): Promise<UploadPhotoResult
 
     const parsed = inputSchema.safeParse(Object.fromEntries(formData))
     if (!parsed.success) {
-        return { ok: false, message: "Fotka nebo její popis nejsou platné (max. 5 MB, JPEG/PNG/WebP)." }
+        return { ok: false, message: "Snímek nebo jeho popis nejsou platné (max. 5 MB, JPEG/PNG/WebP)." }
     }
     const { requestId, description, file } = parsed.data
     const base = `/patientRequests/${requestId}/attachments`

@@ -110,7 +110,7 @@ export function AddPhotoForm({
                 note: fields.note,
             })
         } catch (cause) {
-            setError(cause instanceof Error ? cause.message : "Fotku se nepodařilo přidat.")
+            setError(cause instanceof Error ? cause.message : "Snímek se nepodařilo uložit.")
             setPending(false)
         }
     }
@@ -169,7 +169,7 @@ export function AddPhotoForm({
             {/* Přichycené dole: tlačítko je vidět i při vyplňování horní části formuláře */}
             <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-col gap-2 border-t border-line bg-surface px-4 pt-3 pb-4">
                 <Button type="submit" size="md" disabled={!canSubmit}>
-                    {pending ? "Ukládám…" : "Uložit fotku"}
+                    {pending ? "Ukládám…" : "Uložit snímek"}
                 </Button>
                 {consent === null ? (
                     <p className={HINT}>Nejdřív potvrďte souhlas.</p>

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     title: "Sledování kožních útvarů | Medevio rozšíření",
     description:
-        "Sledování kožních útvarů v čase: fotky, porovnání, velikost a ABCDE zadané lékařem.",
+        "Sledování kožních útvarů v čase: snímky, porovnání, velikost a ABCDE zadané lékařem.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

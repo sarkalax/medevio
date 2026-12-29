@@ -15,11 +15,10 @@ export function RequestTargetNote({ target }: { target: RequestTarget }) {
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" />
                 <span>
                     <strong className="font-semibold">Starší požadavek.</strong>{" "}
-                    Fotky a zápis se uloží k požadavku {target.label} z{" "}
+                    Snímky a zápis budou uloženy k požadavku {target.label} z{" "}
                     <span className="whitespace-nowrap">{date}</span>,
-                    který je {formatSpan(target.ageDays)} starý. Pokud
-                    dokumentujete dnešní návštěvu, otevřete rozšíření z jejího
-                    požadavku.
+                    tedy před {formatSpan(target.ageDays)}. Dokumentujete-li
+                    dnešní návštěvu, otevřete rozšíření z jejího požadavku.
                 </span>
             </p>
         )
