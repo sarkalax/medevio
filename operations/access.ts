@@ -35,7 +35,7 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
     redirect(safeTarget(formData.get("next")))
 }
 
+/** Jen smaže přihlášení. Na zadání kódu přesměruje tlačítko úplným načtením stránky (viz LogoutButton). */
 export async function logout(): Promise<void> {
     await endSession()
-    redirect("/")
 }
