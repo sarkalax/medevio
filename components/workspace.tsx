@@ -76,7 +76,7 @@ export function Workspace({
                 actions={
                     <>
                         {readOnly ? null : (
-                            <Button size="md" disabled={lesions.length === 0} onClick={record.prepare}>
+                            <Button size="lg" disabled={lesions.length === 0} onClick={record.prepare}>
                                 <FileText /> Připravit zápis
                             </Button>
                         )}

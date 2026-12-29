@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from "react"
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: "primary" | "secondary" | "ghost" | "danger" | "link"
-    size?: "sm" | "md"
+    size?: "sm" | "md" | "lg"
 }
 
 const variants = {
@@ -18,11 +18,13 @@ const variants = {
 const sizes = {
     sm: "h-8 gap-1.5 rounded-lg px-3 text-[13px]",
     md: "h-9 gap-2 rounded-lg px-3.5 text-sm",
+    lg: "h-10 gap-2 rounded-lg px-4 text-[15px]",
 }
 
 const linkSizes = {
     sm: "gap-1.5 text-[13px]",
     md: "gap-2 text-sm",
+    lg: "gap-2 text-[15px]",
 }
 
 export function Button({
