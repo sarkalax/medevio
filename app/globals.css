@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --md-canvas: #eef0f2;
+    --md-surface: #ffffff;
+    --md-hover: #f4f5f7;
+    --md-ink: #1c1f24;
+    --md-ink-secondary: #5c656d;
+    --md-ink-muted: #8b939a;
+    --md-line: #e4e6ea;
+    --md-line-strong: #d3d7dc;
+    --md-primary: #0cbad2;
+    --md-primary-hover: #0aa8be;
+    --md-primary-pressed: #0996aa;
+    --md-primary-soft: #e5f7fb;
+    --md-purple: #524add;
+    --md-purple-soft: #eeedfd;
+    --md-green: #17885a;
+    --md-green-soft: #e6faf1;
+    --md-warning: #8a6730;
+    --md-soft-yellow: #fcf3c6;
+    --md-red: #e24b4b;
+    --md-red-soft: #fdecec;
+    --md-photo: #e37a10;
+    --md-shadow:
+        0 10px 28px rgb(28 31 36 / 0.1), 0 1px 2px rgb(28 31 36 / 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --color-canvas: var(--md-canvas);
+    --color-surface: var(--md-surface);
+    --color-hover: var(--md-hover);
+    --color-ink: var(--md-ink);
+    --color-ink-secondary: var(--md-ink-secondary);
+    --color-ink-muted: var(--md-ink-muted);
+    --color-line: var(--md-line);
+    --color-line-strong: var(--md-line-strong);
+    --color-primary: var(--md-primary);
+    --color-primary-hover: var(--md-primary-hover);
+    --color-primary-pressed: var(--md-primary-pressed);
+    --color-primary-soft: var(--md-primary-soft);
+    --color-purple: var(--md-purple);
+    --color-purple-soft: var(--md-purple-soft);
+    --color-green: var(--md-green);
+    --color-green-soft: var(--md-green-soft);
+    --color-warning: var(--md-warning);
+    --color-soft-yellow: var(--md-soft-yellow);
+    --color-red: var(--md-red);
+    --color-red-soft: var(--md-red-soft);
+    --color-photo: var(--md-photo);
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --shadow-float: var(--md-shadow);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--md-canvas);
+    color: var(--md-ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+::selection {
+    background: #c9f3f8;
+    color: var(--md-ink);
+}
+
+@layer base {
+    .lucide {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+    }
 }
