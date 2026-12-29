@@ -1,9 +1,11 @@
 import { AppBar } from "@/components/app-bar"
 import { ErrorPanel } from "@/components/error-panel"
 import { Workspace } from "@/components/workspace"
+import { LogoutButton } from "@/components/logout-button"
+import { hasAccess } from "@/lib/access"
 import { MedevioError, UUID_RE } from "@/lib/medevio"
 import { loadRequestData, type RequestData } from "@/operations/load-request"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 
 export const metadata = { title: "Požadavek | Sledování kožních útvarů" }
@@ -32,6 +34,8 @@ async function Loader({
 }: Pick<PageProps<"/patientRequest/[requestId]">, "params">) {
     const { requestId } = await params
     if (!UUID_RE.test(requestId)) notFound()
+    // Bez platného přihlášení se data nenačtou: nejdřív kód, pak zpět sem.
+    if (!(await hasAccess())) redirect(`/login?next=/patientRequest/${requestId}`)
 
     let data: RequestData
     try {
@@ -40,7 +44,7 @@ async function Loader({
         if (error instanceof MedevioError) {
             return (
                 <>
-                    <AppBar />
+                    <AppBar actions={<LogoutButton />} />
                     <ErrorPanel error={error} />
                 </>
             )

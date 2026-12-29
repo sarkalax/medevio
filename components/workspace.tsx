@@ -3,6 +3,7 @@
 import { AppBar } from "@/components/app-bar"
 import { ConsentDialog } from "@/components/consent"
 import { LesionSidebar } from "@/components/lesion-sidebar"
+import { LogoutButton } from "@/components/logout-button"
 import { RecordDialog } from "@/components/record-dialog"
 import { SidePanel } from "@/components/side-panel"
 import { Toast } from "@/components/toast"
@@ -73,11 +74,14 @@ export function Workspace({
             <AppBar
                 demo={demo}
                 actions={
-                    readOnly ? null : (
-                        <Button size="md" disabled={lesions.length === 0} onClick={record.prepare}>
-                            <FileText /> Připravit zápis
-                        </Button>
-                    )
+                    <>
+                        {readOnly ? null : (
+                            <Button size="md" disabled={lesions.length === 0} onClick={record.prepare}>
+                                <FileText /> Připravit zápis
+                            </Button>
+                        )}
+                        {demo ? null : <LogoutButton />}
+                    </>
                 }
             />
             <div className="grid min-h-0 flex-1 lg:grid-cols-[288px_minmax(0,1fr)_336px]">

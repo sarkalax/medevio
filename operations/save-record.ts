@@ -1,5 +1,6 @@
 "use server"
 
+import { ACCESS_DENIED, hasAccess } from "@/lib/access"
 import {
     getRequest,
     MedevioError,
@@ -19,8 +20,7 @@ import { z } from "zod"
  * Postup: 1. načíst stávající záznam, 2. připojit nový blok na konec,
  * 3. uložit celý text s původní viditelností pro pacienta.
  *
- * Pozor: serverovou akci jde zavolat přímým POST požadavkem. Před nasazením
- * sem patří kontrola přístupu.
+ * Serverovou akci jde zavolat i přímým POST požadavkem, proto nejdřív kontrola přístupu.
  */
 
 const inputSchema = z.object({
@@ -37,6 +37,8 @@ export type SaveRecordResult =
     | { ok: false; message: string }
 
 export async function saveRecord(input: SaveRecordInput): Promise<SaveRecordResult> {
+    if (!(await hasAccess())) return { ok: false, message: ACCESS_DENIED }
+
     const parsed = inputSchema.safeParse(input)
     if (!parsed.success) {
         return { ok: false, message: "Zápis má neplatný obsah." }

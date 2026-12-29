@@ -1,6 +1,7 @@
 "use server"
 
 import { WRITE_ERRORS } from "@/constants/write-errors"
+import { ACCESS_DENIED, hasAccess } from "@/lib/access"
 import { MedevioError, post, UUID_RE } from "@/lib/medevio"
 import { medicalRecordSchema } from "@/schemas/medevio"
 import { LESION_PREFIX } from "@/utils/description"
@@ -11,8 +12,7 @@ import { z } from "zod"
  * 1. odkaz pro nahrání, 2. PUT souboru na odkaz, 3. vytvoření přílohy s popisem.
  * Příloha je skrytá před pacientem. V Medevio ji nejde upravit ani smazat.
  *
- * Pozor: serverovou akci jde zavolat přímým POST požadavkem. Před nasazením
- * sem patří kontrola přístupu.
+ * Serverovou akci jde zavolat i přímým POST požadavkem, proto nejdřív kontrola přístupu.
  */
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -34,6 +34,8 @@ export type UploadPhotoResult =
     | { ok: false; message: string }
 
 export async function uploadPhoto(formData: FormData): Promise<UploadPhotoResult> {
+    if (!(await hasAccess())) return { ok: false, message: ACCESS_DENIED }
+
     const parsed = inputSchema.safeParse(Object.fromEntries(formData))
     if (!parsed.success) {
         return { ok: false, message: "Fotka nebo její popis nejsou platné (max. 5 MB, JPEG/PNG/WebP)." }
