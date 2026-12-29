@@ -10,7 +10,6 @@ import { X } from "lucide-react"
 export type PhotoFormState = { key: number; startNew: boolean } | null
 
 type Props = {
-    readOnly: boolean
     lesions: Lesion[]
     /** Otevřený kožní útvar (předvybere se ve formuláři), nebo žádný */
     lesion: Lesion | null
@@ -26,7 +25,6 @@ type Props = {
 }
 
 export function SidePanel({
-    readOnly,
     lesions,
     lesion,
     form,
@@ -43,18 +41,7 @@ export function SidePanel({
             aria-label="Přidání snímku"
             className="relative flex flex-col gap-6 border-t border-line bg-surface p-4 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
-            {readOnly ? (
-                <section className="flex flex-col gap-2 rounded-xl bg-hover p-3.5 text-[13px] text-ink-secondary">
-                    <h2 className="text-[15px] font-semibold tracking-tight text-ink">
-                        Pouze ke čtení
-                    </h2>
-                    <p>
-                        Fotky a souhlas se z Medevio zatím jen načítají.
-                        Přidávání fotek a zápis do záznamu návštěvy bude doplněn
-                        v další verzi.
-                    </p>
-                </section>
-            ) : form ? (
+            {form ? (
                 <section id="add-photo" className="scroll-mt-4">
                     <AddPhotoForm
                         key={form.key}

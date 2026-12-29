@@ -27,8 +27,6 @@ type Props = {
     demo: boolean
     /** Souhlas převzatý z dřívějšího zápisu (jen živá data) */
     initialConsent?: Consent
-    /** Jen ke čtení: formulář, souhlas a zápis do záznamu jsou vypnuté */
-    readOnly?: boolean
     context?: {
         requestId: string
         /** Kam se ukládají fotky a zápis (zobrazí se u formuláře a v náhledu zápisu) */
@@ -43,7 +41,6 @@ export function Workspace({
     initialPhotos,
     demo,
     initialConsent = null,
-    readOnly = false,
     context,
 }: Props) {
     // Do Medevio se zapisuje jen u skutečného požadavku, ne v ukázce
@@ -76,12 +73,10 @@ export function Workspace({
                 actions={
                     <>
                         {demo ? null : <LogoutButton />}
-                        {readOnly ? null : (
-                            <Button size="lg" disabled={lesions.length === 0} onClick={record.prepare}>
-                                {/* Na telefonu jen ikona; text zůstává pro čtečky obrazovky */}
-                                <FileText /> <span className="max-sm:sr-only">Připravit zápis</span>
-                            </Button>
-                        )}
+                        <Button size="lg" disabled={lesions.length === 0} onClick={record.prepare}>
+                            {/* Na telefonu jen ikona; text zůstává pro čtečky obrazovky */}
+                            <FileText /> <span className="max-sm:sr-only">Připravit zápis</span>
+                        </Button>
                     </>
                 }
             />
@@ -105,11 +100,10 @@ export function Workspace({
                     choiceFor={selection.choiceFor}
                     onChoose={selection.choose}
                     onSelect={selection.select}
-                    onAddNew={readOnly ? undefined : () => openForm(true)}
+                    onAddNew={() => openForm(true)}
                 />
 
                 <SidePanel
-                    readOnly={readOnly}
                     lesions={lesions}
                     lesion={selection.lesion}
                     form={photoForm.form}
