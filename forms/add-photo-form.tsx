@@ -160,24 +160,27 @@ export function AddPhotoForm({
                 </p>
             ) : null}
 
-            <Button type="submit" size="md" disabled={!canSubmit}>
-                {pending ? "Ukládám…" : "Uložit fotku"}
-            </Button>
-            {consent === null ? (
-                <p className={HINT}>Nejdřív potvrďte souhlas.</p>
-            ) : !hasImage ? (
-                <p className={HINT}>
-                    Chybí fotka.{" "}
-                    <label
-                        htmlFor={id}
-                        className="cursor-pointer font-medium text-primary-pressed underline"
-                    >
-                        Vybrat fotku
-                    </label>
-                </p>
-            ) : !nameOk ? (
-                <p className={HINT}>Doplňte název kožního útvaru.</p>
-            ) : null}
+            {/* Přichycené dole: tlačítko je vidět i při vyplňování horní části formuláře */}
+            <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-col gap-2 border-t border-line bg-surface px-4 pt-3 pb-4">
+                <Button type="submit" size="md" disabled={!canSubmit}>
+                    {pending ? "Ukládám…" : "Uložit fotku"}
+                </Button>
+                {consent === null ? (
+                    <p className={HINT}>Nejdřív potvrďte souhlas.</p>
+                ) : !hasImage ? (
+                    <p className={HINT}>
+                        Chybí fotka.{" "}
+                        <label
+                            htmlFor={id}
+                            className="cursor-pointer font-medium text-primary-pressed underline"
+                        >
+                            Vybrat fotku
+                        </label>
+                    </p>
+                ) : !nameOk ? (
+                    <p className={HINT}>Doplňte název kožního útvaru.</p>
+                ) : null}
+            </div>
         </form>
     )
 }
