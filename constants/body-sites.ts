@@ -1,0 +1,21 @@
+/** Místa na těle pro výběr u nového kožního útvaru. */
+export const BODY_SITES = [
+    "Obličej",
+    "Krk",
+    "Hrudník",
+    "Záda vpravo",
+    "Záda vlevo",
+    "Břicho",
+    "Paže vpravo",
+    "Paže vlevo",
+    "Předloktí vpravo",
+    "Předloktí vlevo",
+    "Ruka",
+    "Stehno vpravo",
+    "Stehno vlevo",
+    "Bérec vpravo",
+    "Bérec vlevo",
+    "Chodidlo",
+    "Pokožka hlavy",
+    "Jiné",
+] as const
