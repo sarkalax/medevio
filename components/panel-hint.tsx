@@ -28,11 +28,13 @@ export function PanelHint({ lesion, onOpenForm }: Props) {
                     <Button size="md" onClick={() => onOpenForm(false)}>
                         <Camera /> Přidat fotku
                     </Button>
-                    <Button
-                        variant="link"
-                        size="sm"
-                        onClick={() => onOpenForm(true)}
-                    >
+                    {/* Dvě různé volby: fotka k tomuto útvaru, nebo úplně jiný útvar */}
+                    <div className="flex w-full items-center gap-3 text-xs text-ink-muted">
+                        <span className="h-px flex-1 bg-line" />
+                        nebo
+                        <span className="h-px flex-1 bg-line" />
+                    </div>
+                    <Button variant="secondary" size="md" onClick={() => onOpenForm(true)}>
                         <Plus /> Nový kožní útvar
                     </Button>
                 </>
