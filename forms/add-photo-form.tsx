@@ -84,10 +84,12 @@ export function AddPhotoForm({
     const warning = sizeWarning(selected, sizeMm)
     const hasImage = picked !== null
     const nameOk = !isNew || fields.label.trim().length > 0
+    const siteOk = !isNew || fields.site !== ""
     const canSubmit =
         consent !== null &&
         hasImage &&
         nameOk &&
+        siteOk &&
         sizeValid &&
         (!warning || fields.confirmedSize) &&
         !pending
@@ -183,6 +185,8 @@ export function AddPhotoForm({
                     </p>
                 ) : !nameOk ? (
                     <p className={HINT}>Doplňte název kožního útvaru.</p>
+                ) : !siteOk ? (
+                    <p className={HINT}>Vyberte místo na těle.</p>
                 ) : null}
             </div>
         </form>

@@ -1,5 +1,3 @@
-import { BODY_SITES } from "@/constants/body-sites"
-
 /** Hodnoty polí formuláře nové fotky (bez souboru, ten drží výběr fotky). */
 export type PhotoFormFields = {
     /** Klíč sledovaného útvaru, nebo „new“ */
@@ -27,7 +25,8 @@ export function initialFields(lesionKey: string): PhotoFormFields {
     return {
         lesionKey,
         label: "",
-        site: BODY_SITES[0],
+        // Prázdné: lékař musí místo vybrat sám, předvyplněné by snadno přehlédl
+        site: "",
         size: "",
         note: "",
         criteria: [],

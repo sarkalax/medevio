@@ -1,7 +1,7 @@
 export { Badge } from "@/ui/badge"
 export { Button } from "@/ui/button"
 export { AppHeader, BrandLockup, SectionLabel } from "@/ui/chrome"
-export { Checkbox, TextArea, TextField } from "@/ui/field"
+export { Checkbox, RequiredMark, TextArea, TextField } from "@/ui/field"
 export { HelpTip } from "@/ui/help-tip"
 export { IconButton } from "@/ui/icon-button"
 export { Segmented } from "@/ui/segmented"

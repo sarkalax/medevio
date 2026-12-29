@@ -6,6 +6,15 @@ import {
     type TextareaHTMLAttributes,
 } from "react"
 
+/** Hvězdička u povinného pole. Čtečka ji přeskočí, povinnost hlásí atribut required. */
+export function RequiredMark() {
+    return (
+        <span className="text-red" aria-hidden="true">
+            {" *"}
+        </span>
+    )
+}
+
 const control =
     "w-full rounded-lg border border-line bg-surface text-[13px] text-ink outline-none placeholder:text-ink-muted focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-40"
 
@@ -31,6 +40,7 @@ export function TextField({
                     className="text-[13px] font-medium text-ink"
                 >
                     {label}
+                    {props.required ? <RequiredMark /> : null}
                 </label>
             ) : null}
             <div className="relative">

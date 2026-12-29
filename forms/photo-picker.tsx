@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- náhled je dočasná blob URL vybraného souboru, optimalizace přes next/image tu nedává smysl */
 
+import { RequiredMark } from "@/ui"
 import { Camera, X } from "lucide-react"
 import type { RefObject } from "react"
 
@@ -22,7 +23,11 @@ export function PhotoPicker({
     onRemove,
 }: Props) {
     return (
-        <>
+        <div className="flex flex-col gap-1.5">
+            <label htmlFor={inputId} className="text-[13px] font-medium text-ink">
+                Fotka
+                <RequiredMark />
+            </label>
             {image ? (
                 <div className="relative overflow-hidden rounded-xl border border-line">
                     <img
@@ -58,12 +63,13 @@ export function PhotoPicker({
                 ref={inputRef}
                 id={inputId}
                 type="file"
+                required
                 accept="image/jpeg,image/png,image/webp"
                 // Na telefonu rovnou zadní fotoaparát
                 capture="environment"
                 className="sr-only"
                 onChange={(event) => onPick(event.target.files?.[0] ?? null)}
             />
-        </>
+        </div>
     )
 }

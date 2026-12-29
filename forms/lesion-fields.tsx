@@ -1,7 +1,7 @@
 import { BODY_SITES } from "@/constants/body-sites"
 import type { PhotoFormAction, PhotoFormFields } from "@/forms/photo-form-state"
 import type { Lesion } from "@/types/lesions"
-import { Select, TextField } from "@/ui"
+import { RequiredMark, Select, TextField } from "@/ui"
 import type { Dispatch } from "react"
 
 const LABEL = "text-[13px] font-medium text-ink"
@@ -26,9 +26,11 @@ export function LesionFields({
             <div className="flex flex-col gap-1.5">
                 <label htmlFor={`${idBase}-lesion`} className={LABEL}>
                     Sledovaný kožní útvar
+                    <RequiredMark />
                 </label>
                 <Select
                     id={`${idBase}-lesion`}
+                    required
                     value={fields.lesionKey}
                     onChange={(event) => dispatch({ type: "lesion", key: event.target.value })}
                 >
@@ -47,6 +49,7 @@ export function LesionFields({
                         // focus pole i posune do zorného pole (i na mobilu)
                         autoFocus={focusName}
                         label="Název kožního útvaru"
+                        required
                         placeholder="např. Névus na zádech"
                         value={fields.label}
                         onChange={(event) => dispatch({ type: "label", value: event.target.value })}
@@ -55,12 +58,17 @@ export function LesionFields({
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor={`${idBase}-site`} className={LABEL}>
                             Místo na těle
+                            <RequiredMark />
                         </label>
                         <Select
                             id={`${idBase}-site`}
+                            required
                             value={fields.site}
                             onChange={(event) => dispatch({ type: "site", value: event.target.value })}
                         >
+                            <option value="" disabled>
+                                Vyberte místo…
+                            </option>
                             {BODY_SITES.map((option) => (
                                 <option key={option} value={option}>
                                     {option}
