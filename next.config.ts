@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
-    agentFeedback: true,
     serverActions: {
       // Fotka jde do Medevio přes server (limit Medevio je 5 MB, výchozí limit Next.js 1 MB).
       bodySizeLimit: "6mb",
