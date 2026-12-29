@@ -78,7 +78,8 @@ export function Workspace({
                         {demo ? null : <LogoutButton />}
                         {readOnly ? null : (
                             <Button size="lg" disabled={lesions.length === 0} onClick={record.prepare}>
-                                <FileText /> Připravit zápis
+                                {/* Na telefonu jen ikona; text zůstává pro čtečky obrazovky */}
+                                <FileText /> <span className="max-sm:sr-only">Připravit zápis</span>
                             </Button>
                         )}
                     </>
