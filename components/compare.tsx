@@ -102,16 +102,17 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
                         className="relative aspect-4/3 cursor-zoom-in overflow-hidden rounded-xl border border-line bg-canvas select-none"
                         onClick={pickOrigin}
                     >
+                        {/* Jako v časové ose: vlevo starší fotka (Před), vpravo novější (Po) */}
                         <img
-                            src={before.url}
-                            alt={`Před: ${formatDate(before.takenAt)}`}
+                            src={after.url}
+                            alt={`Po: ${formatDate(after.takenAt)}`}
                             className="absolute inset-0 size-full object-cover"
                             style={imageStyle}
                             draggable={false}
                         />
                         <img
-                            src={after.url}
-                            alt={`Po: ${formatDate(after.takenAt)}`}
+                            src={before.url}
+                            alt={`Před: ${formatDate(before.takenAt)}`}
                             className="absolute inset-0 size-full object-cover"
                             style={{ ...imageStyle, clipPath: `inset(0 ${100 - split}% 0 0)` }}
                             draggable={false}
@@ -120,11 +121,11 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
                             className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.25)]"
                             style={{ left: `${split}%` }}
                         />
-                        <Caption className="left-2" tone="after">
-                            Po · {formatDate(after.takenAt)}
-                        </Caption>
-                        <Caption className="right-2" tone="before">
+                        <Caption className="left-2" tone="before">
                             Před · {formatDate(before.takenAt)}
+                        </Caption>
+                        <Caption className="right-2" tone="after">
+                            Po · {formatDate(after.takenAt)}
                         </Caption>
                     </div>
                     <label className="flex items-center gap-3 text-[13px] text-ink-secondary">
@@ -136,7 +137,7 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
                             value={split}
                             onChange={(event) => setSplit(Number(event.target.value))}
                             className="h-1.5 w-full cursor-pointer accent-primary"
-                            aria-label="Poměr fotek Po a Před"
+                            aria-label="Poměr fotek Před a Po"
                         />
                     </label>
                 </div>
