@@ -36,6 +36,7 @@ export function TextField({
             <div className="relative">
                 <input
                     id={fieldId}
+                    aria-describedby={hint ? `${fieldId}-hint` : undefined}
                     className={cn(
                         "h-9 px-3",
                         trailing ? "pr-9" : undefined,
@@ -50,7 +51,11 @@ export function TextField({
                     </span>
                 ) : null}
             </div>
-            {hint ? <p className="text-xs text-ink-muted">{hint}</p> : null}
+            {hint ? (
+                <p id={`${fieldId}-hint`} className="text-xs text-ink-muted">
+                    {hint}
+                </p>
+            ) : null}
         </div>
     )
 }
@@ -79,6 +84,7 @@ export function TextArea({
             ) : null}
             <textarea
                 id={fieldId}
+                aria-describedby={hint ? `${fieldId}-hint` : undefined}
                 className={cn(
                     "min-h-24 resize-y px-3 py-2 leading-5",
                     control,
@@ -86,7 +92,11 @@ export function TextArea({
                 )}
                 {...props}
             />
-            {hint ? <p className="text-xs text-ink-muted">{hint}</p> : null}
+            {hint ? (
+                <p id={`${fieldId}-hint`} className="text-xs text-ink-muted">
+                    {hint}
+                </p>
+            ) : null}
         </div>
     )
 }

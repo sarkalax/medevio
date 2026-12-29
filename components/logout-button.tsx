@@ -6,8 +6,8 @@ import { LogOut } from "lucide-react"
 export function LogoutButton() {
     return (
         <form action={logout}>
-            <Button type="submit" variant="ghost" size="md">
-                <LogOut /> Odhlásit
+            <Button type="submit" variant="ghost" size="md" aria-label="Odhlásit" title="Odhlásit">
+                <LogOut />
             </Button>
         </form>
     )

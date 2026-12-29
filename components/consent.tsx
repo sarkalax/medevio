@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, Checkbox } from "@/ui"
+import { Button, Checkbox, IconButton } from "@/ui"
 import { X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
@@ -25,6 +25,7 @@ export function ConsentDialog({
     return (
         <dialog
             ref={ref}
+            aria-labelledby="consent-dialog-title"
             onClose={onClose}
             onClick={(event) => {
                 if (event.target === ref.current) onClose()
@@ -53,7 +54,7 @@ function ConsentForm({
         <div className="flex flex-col gap-4 p-5">
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <h2 className="text-[17px] font-semibold tracking-tight">
+                    <h2 id="consent-dialog-title" className="text-[17px] font-semibold tracking-tight">
                         Souhlas s fotodokumentací
                     </h2>
                     <p className="mt-1 text-[13px] leading-5 text-ink-secondary">
@@ -62,14 +63,9 @@ function ConsentForm({
                         Potvrzení se uvede v zápisu do záznamu návštěvy.
                     </p>
                 </div>
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label="Zavřít"
-                    onClick={onClose}
-                >
+                <IconButton label="Zavřít" onClick={onClose}>
                     <X />
-                </Button>
+                </IconButton>
             </div>
             <Checkbox
                 checked={checked}

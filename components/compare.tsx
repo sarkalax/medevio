@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- fotky jsou podepsané URL / blob / data URI, next/image se nehodí */
 
 import { CriteriaChips } from "@/components/criteria"
-import { Button, Segmented } from "@/ui"
+import { Button, IconButton, Segmented } from "@/ui"
 import { cn } from "@/lib/cn"
 import { formatDate, formatMm } from "@/utils/format"
 import { type LesionPhoto } from "@/types/lesions"
@@ -58,27 +58,23 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
                     ]}
                 />
                 <div className="flex items-center gap-1">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Oddálit"
+                    <IconButton
+                        label="Oddálit"
                         onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))}
                         disabled={zoom <= 1}
                     >
                         <Minus />
-                    </Button>
+                    </IconButton>
                     <span className="w-12 text-center text-[13px] tabular-nums text-ink-secondary">
                         {Math.round(zoom * 100)} %
                     </span>
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Přiblížit"
+                    <IconButton
+                        label="Přiblížit"
                         onClick={() => setZoom((z) => Math.min(4, +(z + 0.5).toFixed(1)))}
                         disabled={zoom >= 4}
                     >
                         <Plus />
-                    </Button>
+                    </IconButton>
                     <Button variant="ghost" size="sm" onClick={reset} disabled={zoom === 1}>
                         <RotateCcw /> Původní
                     </Button>
@@ -103,7 +99,7 @@ export function Compare({ before, after, mode, onModeChange }: Props) {
             ) : (
                 <div className="flex flex-col gap-2">
                     <div
-                        className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl border border-line bg-canvas select-none"
+                        className="relative aspect-4/3 cursor-zoom-in overflow-hidden rounded-xl border border-line bg-canvas select-none"
                         onClick={pickOrigin}
                     >
                         <img
@@ -166,7 +162,7 @@ function Frame({
     return (
         <figure className="flex flex-col gap-1.5">
             <div
-                className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl border border-line bg-canvas"
+                className="relative aspect-4/3 cursor-zoom-in overflow-hidden rounded-xl border border-line bg-canvas"
                 onClick={onClick}
             >
                 <img

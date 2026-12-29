@@ -33,6 +33,7 @@ export function PhotoPicker({
                     <button
                         type="button"
                         aria-label="Odebrat fotku"
+                        title="Odebrat fotku"
                         onClick={onRemove}
                         className="absolute top-2 right-2 grid size-7 cursor-pointer place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"
                     >

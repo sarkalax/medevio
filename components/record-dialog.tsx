@@ -2,7 +2,7 @@
 
 import { RequestTargetNote } from "@/components/request-target"
 import type { RequestTarget } from "@/types/request"
-import { Button, Checkbox } from "@/ui"
+import { Button, Checkbox, IconButton } from "@/ui"
 import { formatDate } from "@/utils/format"
 import {
     buildRecordItems,
@@ -66,6 +66,7 @@ export function RecordDialog({
     return (
         <dialog
             ref={ref}
+            aria-labelledby="record-dialog-title"
             onClose={onClose}
             onClick={(event) => {
                 if (event.target === ref.current) onClose()
@@ -75,16 +76,16 @@ export function RecordDialog({
             <div className="flex flex-col gap-4 p-5">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h2 className="text-[17px] font-semibold tracking-tight">
+                        <h2 id="record-dialog-title" className="text-[17px] font-semibold tracking-tight">
                             Zápis do záznamu návštěvy
                         </h2>
                         <p className="mt-0.5 text-[13px] text-ink-secondary">
                             Text se přidá na konec stávajícího záznamu. Nic se nepřepíše.
                         </p>
                     </div>
-                    <Button variant="ghost" size="sm" aria-label="Zavřít" onClick={onClose}>
+                    <IconButton label="Zavřít" onClick={onClose}>
                         <X />
-                    </Button>
+                    </IconButton>
                 </div>
 
                 {target ? <RequestTargetNote target={target} /> : null}
