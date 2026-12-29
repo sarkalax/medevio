@@ -17,7 +17,8 @@ export function LoginForm({ next }: { next: string | null }) {
                 label="Přístupový kód"
                 name="code"
                 type="password"
-                autoComplete="current-password"
+                // Sdílený kód, ne osobní heslo: prohlížeč ho nemá nabízet ani ukládat
+                autoComplete="off"
                 autoFocus
                 required
                 aria-invalid={state.error ? true : undefined}
