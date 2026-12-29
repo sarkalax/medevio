@@ -75,12 +75,12 @@ export function Workspace({
                 demo={demo}
                 actions={
                     <>
+                        {demo ? null : <LogoutButton />}
                         {readOnly ? null : (
                             <Button size="lg" disabled={lesions.length === 0} onClick={record.prepare}>
                                 <FileText /> Připravit zápis
                             </Button>
                         )}
-                        {demo ? null : <LogoutButton />}
                     </>
                 }
             />
