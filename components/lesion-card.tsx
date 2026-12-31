@@ -26,6 +26,7 @@ export function LesionCard({
         >
             <img
                 src={last.url}
+                loading="lazy"
                 alt=""
                 className="aspect-4/3 w-full border-b border-line object-cover"
             />

@@ -69,6 +69,7 @@ export function PhotoTimeline({
                         >
                             <img
                                 src={photo.url}
+                                loading="lazy"
                                 alt={`${lesion.label}, ${formatDate(photo.takenAt)}`}
                                 className="aspect-[4/3] w-full rounded-lg object-cover"
                             />
@@ -90,7 +91,7 @@ export function PhotoTimeline({
                                 ) : null}
                             </div>
                             {!single ? (
-                                <div className="grid grid-cols-2 gap-1">
+                                <div className="mt-auto grid grid-cols-2 gap-1">
                                     <MiniToggle
                                         active={isBefore}
                                         onClick={() =>

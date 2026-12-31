@@ -27,6 +27,7 @@ export function LesionRow({
         >
             <img
                 src={last.url}
+                loading="lazy"
                 alt=""
                 className="size-12 shrink-0 rounded-lg border border-line object-cover"
             />
