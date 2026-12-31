@@ -49,7 +49,6 @@
     --color-red-soft: var(--md-red-soft);
     --color-photo: var(--md-photo);
     --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
     --shadow-float: var(--md-shadow);
 }
 
