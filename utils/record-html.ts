@@ -1,8 +1,8 @@
-import { RECORD_APP, RECORD_TITLE } from "@/utils/record"
+import { RECORD_TITLE, splitRecordItem } from "@/utils/record"
 
 /**
- * HTML bloku zápisu ve stylu Mapy vpichů: nadpis s verzí, řádek s metadaty,
- * odrážky, souhlas a oddělovač. Každé uložení přidá nový blok.
+ * HTML bloku zápisu ve stylu Mapy vpichů: nadpis s verzí a časem, odrážky,
+ * souhlas a oddělovač. Každé uložení přidá nový blok.
  */
 
 const escapeHtml = (text: string) =>
@@ -39,10 +39,17 @@ export function recordBlockHtml({
     savedAt: string
 }): string {
     return [
-        `<h3>${RECORD_TITLE} – verze ${version}</h3>`,
-        `<p><em>${RECORD_APP} · uloženo ${escapeHtml(savedAt)} · snímky v přílohách požadavků pacienta</em></p>`,
-        `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`,
+        `<h3>${RECORD_TITLE} – verze ${version} (${escapeHtml(savedAt)})</h3>`,
+        `<ul>${items.map((item) => `<li>${itemHtml(item)}</li>`).join("")}</ul>`,
         `<p><strong>Souhlas s fotodokumentací:</strong> ${escapeHtml(consent)}</p>`,
+        "<p><em>Snímky jsou v přílohách požadavků pacienta.</em></p>",
         "<hr>",
     ].join("")
+}
+
+/** Odrážka „Névus, záda vlevo: 6 mm…“ s útvarem tučně. */
+function itemHtml(item: string): string {
+    const { head, rest } = splitRecordItem(item)
+    if (!head) return escapeHtml(rest)
+    return `<strong>${escapeHtml(head)}</strong> ${escapeHtml(rest)}`
 }

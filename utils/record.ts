@@ -1,6 +1,6 @@
 import { abcdeShort } from "@/utils/abcde"
 import { lesionChange } from "@/utils/change"
-import { formatDate, formatDelta, formatMm } from "@/utils/format"
+import { formatDate, formatDelta, formatMm, formatPhotoCount } from "@/utils/format"
 import type { Consent, Lesion } from "@/types/lesions"
 
 /**
@@ -10,29 +10,29 @@ import type { Consent, Lesion } from "@/types/lesions"
  */
 
 export const RECORD_TITLE = "Sledování kožních útvarů"
-/** Název aplikace v řádku s metadaty (stejný jako nadpis, jako u Mapy vpichů) */
-export const RECORD_APP = RECORD_TITLE
 
-/** Jeden kožní útvar = jedna odrážka zápisu. */
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+
+/**
+ * Jeden kožní útvar = jedna odrážka zápisu, např.
+ * „Névus, záda vlevo: 6 mm (28. 12. 2026); +1 mm (+20 %) od 10. 6. 2026; ABCDE: asymetrie; 2 snímky“.
+ * Část před první dvojtečkou je v záznamu tučně (record-html.ts).
+ */
 export function buildRecordItems(lesions: Lesion[]): string[] {
     const items: string[] = []
     for (const lesion of lesions) {
         const last = lesion.photos[lesion.photos.length - 1]
         if (!last) continue
         const change = lesionChange(lesion)
-        const parts = [
-            lesion.site ? `${lesion.label} (${lesion.site})` : lesion.label,
-            `snímků: ${lesion.photos.length}`,
-        ]
+        const head = lesion.site
+            ? `${lesion.label}, ${lowerFirst(lesion.site)}`
+            : lesion.label
+        const parts: string[] = []
         if (last.sizeMm != null) {
-            parts.push(
-                `poslední velikost ${formatMm(last.sizeMm)} mm (${formatDate(last.takenAt)})`,
-            )
+            parts.push(`${formatMm(last.sizeMm)} mm (${formatDate(last.takenAt)})`)
         }
         if (change) {
-            parts.push(
-                `změna od ${formatDate(change.firstDate)}: ${formatDelta(change)}`,
-            )
+            parts.push(`${formatDelta(change)} od ${formatDate(change.firstDate)}`)
         }
         if (last.criteria.length) {
             parts.push(
@@ -42,9 +42,17 @@ export function buildRecordItems(lesions: Lesion[]): string[] {
             )
         }
         if (last.note) parts.push(`poznámka: ${last.note}`)
-        items.push(parts.join("; "))
+        parts.push(formatPhotoCount(lesion.photos.length))
+        items.push(`${head}: ${parts.join("; ")}`)
     }
     return items
+}
+
+/** Rozdělí odrážku na útvar („Névus, záda vlevo:“) a údaje, aby šel útvar zvýraznit. */
+export function splitRecordItem(item: string): { head: string; rest: string } {
+    const split = item.indexOf(": ")
+    if (split < 0) return { head: "", rest: item }
+    return { head: item.slice(0, split + 1), rest: item.slice(split + 2) }
 }
 
 /** Text za „Souhlas s fotodokumentací:“ */

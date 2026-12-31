@@ -7,8 +7,8 @@ import { formatDate } from "@/utils/format"
 import {
     buildRecordItems,
     consentText,
-    RECORD_APP,
     RECORD_TITLE,
+    splitRecordItem,
 } from "@/utils/record"
 import { type Consent, type Lesion } from "@/types/lesions"
 import { X } from "lucide-react"
@@ -120,22 +120,28 @@ export function RecordDialog({
                     </p>
                     {/* Stejná struktura jako blok, který sestaví server (record-html.ts) */}
                     <div className="flex max-h-72 flex-col gap-1.5 overflow-y-auto rounded-xl border border-line bg-hover p-3 text-[13px] leading-5">
-                        <p className="font-semibold">{RECORD_TITLE} – nová verze</p>
-                        <p className="text-ink-secondary italic">
-                            {RECORD_APP} · uloženo{" "}
-                            {todayIso ? formatDate(todayIso) : ""} · snímky v
-                            přílohách požadavků pacienta
+                        <p className="font-semibold">
+                            {RECORD_TITLE} – nová verze ({todayIso ? formatDate(todayIso) : ""})
                         </p>
                         <ul className="list-disc pl-5">
-                            {items.map((item, index) => (
-                                <li key={index}>{item}</li>
-                            ))}
+                            {items.map((item, index) => {
+                                const { head, rest } = splitRecordItem(item)
+                                return (
+                                    <li key={index}>
+                                        {head ? <strong className="font-semibold">{head}</strong> : null}{" "}
+                                        {rest}
+                                    </li>
+                                )
+                            })}
                         </ul>
                         <p>
                             <strong className="font-semibold">
                                 Souhlas s fotodokumentací:
                             </strong>{" "}
                             {consentText(consent)}
+                        </p>
+                        <p className="text-ink-secondary italic">
+                            Snímky jsou v přílohách požadavků pacienta.
                         </p>
                     </div>
                 </div>
