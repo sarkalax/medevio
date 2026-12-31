@@ -1,4 +1,3 @@
-import "server-only"
 import { get, getRequest } from "@/lib/medevio"
 import {
     medicalRecordSchema,
@@ -9,6 +8,7 @@ import type { Photo } from "@/types/lesions"
 import type { RequestTarget } from "@/types/request"
 import { findConsentInRecord, latestDate } from "@/utils/consent"
 import { parseDescription } from "@/utils/description"
+import "server-only"
 import { z } from "zod"
 
 /** Kolik dalších požadavků pacienta procházíme kvůli fotkám */
@@ -16,7 +16,10 @@ const MAX_REQUESTS = 25
 const CONCURRENCY = 5
 
 function fullName(
-    person: { name?: string | null; surname?: string | null } | null | undefined,
+    person:
+        | { name?: string | null; surname?: string | null }
+        | null
+        | undefined,
 ) {
     return `${person?.name ?? ""} ${person?.surname ?? ""}`.trim()
 }
@@ -26,7 +29,10 @@ function fullName(
  * Přílohy bez značky [Kožní útvar] (od pacienta, dokumenty, jiné fotky) do prohlížeče
  * vůbec nepošle: aplikace z dat pacienta ukazuje jen to, co sleduje.
  */
-function toPhotos(request: RequestDetail): { photos: Photo[]; invalid: number } {
+function toPhotos(request: RequestDetail): {
+    photos: Photo[]
+    invalid: number
+} {
     const photos: Photo[] = []
     let invalid = 0
     for (const raw of request.medicalRecords ?? []) {
@@ -70,10 +76,14 @@ export async function loadRequestData(requestId: string): Promise<RequestData> {
     // Otevřený požadavek a seznam ostatních na sobě nezávisí: načteme je současně
     const [current, others] = await Promise.all([
         getRequest(requestId),
-        get(`/patientRequests/${requestId}/patient-requests`, z.array(requestRowSchema), {
-            limit: "100",
-            hasMedicalRecord: "true",
-        }),
+        get(
+            `/patientRequests/${requestId}/patient-requests`,
+            z.array(requestRowSchema),
+            {
+                limit: "100",
+                hasMedicalRecord: "true",
+            },
+        ),
     ])
     const first = toPhotos(current)
     const photos = [...first.photos]
@@ -92,7 +102,9 @@ export async function loadRequestData(requestId: string): Promise<RequestData> {
                 const extra = toPhotos(result.value)
                 photos.push(...extra.photos)
                 skipped += extra.invalid
-                consents.push(findConsentInRecord(result.value.clinicMedicalRecord))
+                consents.push(
+                    findConsentInRecord(result.value.clinicMedicalRecord),
+                )
             } else {
                 skipped += 1
             }
@@ -110,7 +122,9 @@ export async function loadRequestData(requestId: string): Promise<RequestData> {
             // Až po načtení dat: čas se čte za běhu požadavku, ne při předrenderu
             ageDays: Math.max(
                 0,
-                Math.floor((Date.now() - Date.parse(current.createdAt)) / 86_400_000),
+                Math.floor(
+                    (Date.now() - Date.parse(current.createdAt)) / 86_400_000,
+                ),
             ),
         },
         photos,
