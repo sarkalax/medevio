@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "6mb",
     },
   },
+  // Při `next dev` vypíše do terminálu každé volání Medevio API (na produkci nic).
+  logging: {
+    fetches: { fullUrl: true },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
