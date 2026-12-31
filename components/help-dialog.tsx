@@ -23,7 +23,7 @@ const STEPS = [
     },
     {
         title: "Zápis.",
-        text: "„Připravit zápis“ připojí shrnutí na konec zdravotního záznamu požadavku jako novou verzi. Původní text se nemění.",
+        text: "„Připravit zápis“ připojí shrnutí na konec zdravotního záznamu požadavku jako novou verzi. Původní text se nemění. Zápis lze uložit po uložení snímku k tomuto požadavku.",
     },
 ]
 

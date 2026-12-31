@@ -23,8 +23,8 @@ type Props = {
     /** Ke kterému požadavku se zápis uloží (v ukázce null) */
     target: RequestTarget | null
     demo: boolean
-    /** Kolik fotek se uložilo při této návštěvě */
-    addedCount: number
+    /** K otevřenému požadavku je uložen aspoň jeden snímek (v ukázce vždy true) */
+    hasVisitPhoto: boolean
     /** Ve formuláři je vybraná fotka, která ještě není uložená */
     hasUnsavedPhoto: boolean
     /** Zápis se právě ukládá do Medevio */
@@ -43,7 +43,7 @@ export function RecordDialog({
     consent,
     target,
     demo,
-    addedCount,
+    hasVisitPhoto,
     hasUnsavedPhoto,
     saving,
     error,
@@ -152,10 +152,10 @@ export function RecordDialog({
                         formuláři je vybraný snímek, který dosud nebyl uložen do Medevio.
                         Zavřete zápis a nejprve klikněte na „Uložit snímek“.
                     </p>
-                ) : addedCount === 0 ? (
+                ) : !hasVisitPhoto ? (
                     <p className="rounded-lg bg-soft-yellow px-3 py-2 text-[13px] text-warning">
-                        K této návštěvě nebyl uložen žádný snímek. Zápis vychází
-                        z předchozí dokumentace.
+                        K této návštěvě zatím není uložen žádný snímek. Zápis shrnuje
+                        nový nález, proto nejprve uložte snímek.
                     </p>
                 ) : null}
 
@@ -171,7 +171,7 @@ export function RecordDialog({
                     </Button>
                     <Button
                         size="md"
-                        disabled={items.length === 0 || saving}
+                        disabled={items.length === 0 || !hasVisitPhoto || saving}
                         onClick={() => onConfirm(items)}
                     >
                         {saving ? "Ukládám…" : "Zapsat do záznamu"}

@@ -51,6 +51,10 @@ export function Workspace({
     const photoForm = usePhotoForm()
     const consent = useConsent(initialConsent)
     const record = useRecordDialog({ requestId, consent: consent.consent, onDone: setToast })
+    // Zápis shrnuje nový nález, proto vyžaduje snímek uložený k tomuto požadavku (ukázka nic neukládá)
+    const hasVisitPhoto =
+        demo ||
+        lesions.some((lesion) => lesion.photos.some((photo) => photo.requestId === requestId))
 
     function openForm(startNew: boolean) {
         // Nový útvar s otevřeným jiným útvarem nesouvisí: uprostřed se vrátíme na přehled
@@ -62,7 +66,6 @@ export function Workspace({
         const { label, key } = await addPhoto(input)
         selection.openFresh(key)
         photoForm.close()
-        record.noteAdded()
         setToast(`Snímek přidán ke kožnímu útvaru „${label}“.`)
     }
 
@@ -123,7 +126,7 @@ export function Workspace({
                     consent={consent.consent}
                     target={context?.request ?? null}
                     demo={demo}
-                    addedCount={record.addedCount}
+                    hasVisitPhoto={hasVisitPhoto}
                     hasUnsavedPhoto={photoForm.hasUnsavedPhoto}
                     saving={record.saving}
                     error={record.error}

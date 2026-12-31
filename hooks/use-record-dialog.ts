@@ -4,7 +4,7 @@ import { useState } from "react"
 
 /**
  * Dialog „Připravit zápis“: otevření s dnešním datem, uložení do Medevio
- * (v ukázce jen hláška) a počet fotek uložených při této návštěvě.
+ * (v ukázce jen hláška).
  */
 export function useRecordDialog({
     requestId,
@@ -20,7 +20,6 @@ export function useRecordDialog({
     const [open, setOpen] = useState(false)
     // Datum se zjišťuje až při kliknutí. new Date() při renderu by Next.js (cacheComponents) zamrazil.
     const [todayIso, setTodayIso] = useState<string | null>(null)
-    const [addedCount, setAddedCount] = useState(0)
     const record = useSaveRecord(requestId)
 
     function prepare() {
@@ -49,12 +48,10 @@ export function useRecordDialog({
     return {
         open,
         todayIso,
-        addedCount,
         saving: record.saving,
         error: record.error,
         prepare,
         close,
         confirm,
-        noteAdded: () => setAddedCount((count) => count + 1),
     }
 }
